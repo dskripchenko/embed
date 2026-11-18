@@ -7,6 +7,7 @@
 import type { ElementContext, Locale } from '../core/types'
 import fullscreenCss from '../fullscreen.css?inline'
 import { injectStyle } from '../core/styles'
+import { attachPanZoom, type PanZoom } from './panzoom'
 
 // In the plugins (a chunk they share), not in the loader: the loader stays small.
 
@@ -23,8 +24,10 @@ export interface FullscreenControl {
   enter(): void
   exit(): void
   toggle(): void
-  /** Relabels the button (the element's language changed). */
+  /** Relabels the button and the zoom controls (the element's language changed). */
   relabel(locale: Locale): void
+  /** Pan and zoom of the picture, while in full screen (elements that asked for it). */
+  readonly zoom: PanZoom | null
   destroy(): void
 }
 
@@ -118,6 +121,7 @@ export function attachFullscreen(el: HTMLElement, locale: Locale, onChange: (act
       labels = LABELS[next === 'ru' ? 'ru' : 'en']
       render()
     },
+    zoom: null,
     destroy() {
       exit()
       document.removeEventListener('fullscreenchange', onFullscreenChange)
@@ -126,13 +130,29 @@ export function attachFullscreen(el: HTMLElement, locale: Locale, onChange: (act
   }
 }
 
+export interface FullscreenOptions {
+  /** Runs once the element has its new size (flows and boards fit their content). */
+  fit?: () => void
+  /**
+   * What holds a static picture (an SVG or an image): in full screen it gets
+   * pan and zoom (panzoom.ts); out of it, it is as it was.
+   */
+  zoom?: HTMLElement
+}
+
 /**
- * The button for a plugin's element, unless `fullscreen="false"`. `fit` runs
- * once the element has its new size (flows and boards fit their content).
+ * The button for a plugin's element, unless `fullscreen="false"`. A function
+ * stands for `{ fit }`.
  */
-export function withFullscreen(ctx: ElementContext, fit?: () => void): FullscreenControl | null {
+export function withFullscreen(ctx: ElementContext, options: FullscreenOptions | (() => void) = {}): FullscreenControl | null {
   if (ctx.el.getAttribute('fullscreen') === 'false') return null
-  return attachFullscreen(ctx.el, ctx.locale(), (active) => {
+  const { fit, zoom: viewport } = typeof options === 'function' ? { fit: options, zoom: undefined } : options
+  let zoom: PanZoom | null = null
+  const control = attachFullscreen(ctx.el, ctx.locale(), (active) => {
+    if (viewport) {
+      zoom?.destroy()
+      zoom = active ? attachPanZoom(ctx.el, viewport, ctx.locale()) : null
+    }
     ctx.emit('fullscreen', { active })
     if (!fit) return
     let done = false
@@ -152,4 +172,27 @@ export function withFullscreen(ctx: ElementContext, fit?: () => void): Fullscree
     observer?.observe(ctx.el)
     setTimeout(run, 400)
   })
+  const result: FullscreenControl = {
+    get active() {
+      return control.active
+    },
+    get zoom() {
+      return zoom
+    },
+    enter: control.enter,
+    exit: control.exit,
+    toggle: control.toggle,
+    relabel(locale) {
+      control.relabel(locale)
+      zoom?.relabel(locale)
+    },
+    destroy() {
+      off()
+      control.destroy()
+      zoom?.destroy()
+      zoom = null
+    },
+  }
+  const off = ctx.host.onConfig(() => result.relabel(ctx.locale()))
+  return result
 }

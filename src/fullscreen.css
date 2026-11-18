@@ -54,10 +54,52 @@ dsk-sheet[data-dsk-fullscreen] > .dsk-sheet-resize { display: none; }
 [data-dsk-fullscreen] .dsk-board-frame,
 [data-dsk-fullscreen] .dsk-bpmn-frame,
 [data-dsk-fullscreen] .dsk-sheet-frame { border: 0; border-radius: 0; }
-dsk-diagram[data-dsk-fullscreen] .dsk-diagram { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 32px); }
-/* The SVG carries an inline `max-width:100%; height:auto`: the full-screen size has to win over it. */
-dsk-diagram[data-dsk-fullscreen] .dsk-diagram svg { width: 100% !important; height: calc(100vh - 32px) !important; max-width: none !important; }
-dsk-drawio[data-dsk-fullscreen] .dsk-drawio__page svg { width: 100% !important; height: calc(100vh - 80px) !important; max-width: none !important; }
+/* Pan and zoom of a static picture (panzoom.ts): the box that holds it fills the screen. */
+dsk-diagram[data-dsk-fullscreen] .dsk-diagram { height: calc(100vh - 32px); }
+dsk-drawio[data-dsk-fullscreen] .dsk-drawio { display: flex; flex-direction: column; height: calc(100vh - 32px); }
+dsk-drawio[data-dsk-fullscreen] .dsk-drawio__page { flex: 1 1 auto; min-height: 0; }
+/* draw.io's colours are for white paper: the paper stays white in the dark theme too. */
+dsk-drawio[data-dsk-fullscreen] .dsk-drawio__page.dsk-pz { background: #fff; border-radius: var(--uid-radius-md, 8px); }
+[data-dsk-zoom] { overflow: hidden !important; }
+.dsk-pz { position: relative; overflow: hidden !important; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.dsk-pz--grabbing { cursor: grabbing; }
+.dsk-pz__stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+/* The picture fills the stage at its own size; the stage's transform scales it (an SVG stays sharp). */
+.dsk-pz__stage > svg, .dsk-pz__stage > img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; }
+.dsk-pz-controls {
+  position: absolute;
+  z-index: 20;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--uid-border-subtle, #e5e7eb);
+  border-radius: var(--uid-radius-md, 8px);
+  background: var(--uid-surface-raised, #fff);
+  color: var(--uid-text-secondary, #4b5563);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  font: 500 var(--uid-font-size-sm, 13px) / 1 var(--uid-font-family-sans, system-ui, sans-serif);
+}
+.dsk-pz-controls[hidden] { display: none; }
+.dsk-pz-controls__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uid-radius-sm, 3px);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.dsk-pz-controls__button:hover:not(:disabled) { background: var(--uid-border-subtle, #e5e7eb); color: var(--uid-text-primary, #111827); }
+.dsk-pz-controls__button:disabled { opacity: 0.4; cursor: default; }
+.dsk-pz-controls__button:focus-visible { outline: 2px solid var(--uid-color-focus-ring, #3b82f6); outline-offset: -2px; }
+.dsk-pz-controls__level { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
 /* Without the Fullscreen API: over the page, in the window. */
 .dsk-fs-fallback { position: fixed !important; inset: 0; z-index: 2147483000; margin: 0 !important; }
 .dsk-fs-locked, .dsk-fs-locked body { overflow: hidden !important; }

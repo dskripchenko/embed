@@ -144,7 +144,8 @@ export function mountElement(ctx: ElementContext): ElementInstance {
   }
 
   void load()
-  const fs = withFullscreen(ctx)
+  // In full screen the page shown pans and zooms (panzoom.ts); the tabs stay above it.
+  const fs = withFullscreen(ctx, { zoom: box })
   // On paper every page, one after another, each named when there are several.
   const unprint = printable(ctx.host, root, () => {
     if (!file) return null

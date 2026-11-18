@@ -52,6 +52,14 @@ elements in iOS Safari), fills the window over the page. Escape or the button
 leaves it; a flow and a board fit their content to the new size. Players have
 their own full screen.
 
+In full screen a static picture — `<dsk-diagram>`, the page shown in
+`<dsk-drawio>` — pans and zooms. It opens fitted to the screen; the wheel, a
+trackpad pinch or two fingers zoom around the pointer, a drag moves it, a
+double click zooms in. The controls bottom right: −, the zoom in percent, +,
+"fit" and "100%"; the keys `+` `−`, `0` (fit), `1` (100%) and the arrows
+(Shift — further). Leaving full screen puts the picture back as it was. Flows,
+boards and BPMN/DMN zoom by themselves; the zoom controls are not printed.
+
 - `fullscreen="false"` — no button.
 - Methods `enterFullscreen()`, `exitFullscreen()`; getter `fullscreen`.
 - Event `dsk:fullscreen` `{ active }`.

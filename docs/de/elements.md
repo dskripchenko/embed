@@ -54,6 +54,15 @@ Elemente in Safari auf iOS), das Fenster über der Seite. Escape oder die
 Schaltfläche beenden es; Flow und Board passen ihren Inhalt an die neue Größe
 an. Die Player haben ein eigenes Vollbild.
 
+Im Vollbild lässt sich ein statisches Bild — `<dsk-diagram>`, die gezeigte
+Seite von `<dsk-drawio>` — verschieben und zoomen. Es öffnet sich an den
+Bildschirm angepasst; Mausrad, Trackpad-Pinch oder zwei Finger zoomen um den
+Zeiger, Ziehen verschiebt, ein Doppelklick vergrößert. Unten rechts: −, der
+Zoom in Prozent, +, „Einpassen" und „100%"; die Tasten `+` `−`, `0`
+(einpassen), `1` (100%) und die Pfeile (mit Shift weiter). Nach dem Vollbild
+ist das Bild wie zuvor. Flows, Boards und BPMN/DMN zoomen selbst; die
+Zoom-Schaltflächen werden nicht gedruckt.
+
 - `fullscreen="false"` — keine Schaltfläche.
 - Methoden `enterFullscreen()`, `exitFullscreen()`; Getter `fullscreen`.
 - Event `dsk:fullscreen` `{ active }`.
