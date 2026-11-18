@@ -31,6 +31,8 @@ export const ZOOM_STEP = 1.25
 export const ZOOM_DOUBLE = 2
 /** The picture's margin from the viewport's edges when fitted, px. */
 export const FIT_PADDING = 16
+/** Fitting never blows a small picture up beyond this: a three-box diagram at 500% reads worse, not better. */
+export const MAX_FIT = 2
 /** How much of the picture stays in the viewport however far it is dragged, px. */
 export const KEEP_VISIBLE = 48
 
@@ -45,12 +47,12 @@ export function zoomLimits(fitScale: number): Limits {
   return { min: Math.min(fit, 1) / 4, max: Math.max(fit, 1) * 8 }
 }
 
-/** The scale at which the picture fits the viewport (up or down), padding included. */
+/** The scale at which the picture fits the viewport, padding included: down as far as needed, up at most to `MAX_FIT`. */
 export function fitScale(content: Size, viewport: Size, padding = FIT_PADDING): number {
   if (content.width <= 0 || content.height <= 0) return 1
   const w = Math.max(1, viewport.width - 2 * padding)
   const h = Math.max(1, viewport.height - 2 * padding)
-  return Math.min(w / content.width, h / content.height)
+  return Math.min(w / content.width, h / content.height, MAX_FIT)
 }
 
 /** The picture at `scale`, centred in the viewport. */

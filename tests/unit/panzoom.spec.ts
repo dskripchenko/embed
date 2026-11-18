@@ -41,12 +41,12 @@ describe('pan and zoom', () => {
     expect(s.firstElementChild?.localName).toBe('svg')
     expect(s.style.width).toBe('200px')
     expect(s.style.height).toBe('100px')
-    // 1200×532 less 16 px padding around: the height decides, 500/100 = 5.
-    expect(pz.view.scale).toBeCloseTo(5)
-    expect(s.style.transform).toBe(`translate(${pz.view.x}px, ${pz.view.y}px) scale(5)`)
+    // 1200×532 less 16 px padding around: the height would allow 500/100 = 5, fitting stops at MAX_FIT.
+    expect(pz.view.scale).toBeCloseTo(2)
+    expect(s.style.transform).toBe(`translate(${pz.view.x}px, ${pz.view.y}px) scale(2)`)
     expect(host.hasAttribute('data-dsk-zoom')).toBe(true)
     const bar = host.querySelector('.dsk-pz-controls')!
-    expect(bar.querySelector('output')?.textContent).toBe('500%')
+    expect(bar.querySelector('output')?.textContent).toBe('200%')
     expect(Array.from(bar.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'))).toEqual(['Zoom out', 'Zoom in', 'Fit to screen', 'Actual size (100%)'])
     pz.destroy()
     expect(box.outerHTML).toBe(before)
@@ -69,7 +69,7 @@ describe('pan and zoom', () => {
     key('ArrowRight')
     expect(pz.view.x).toBe(x - 64)
     key('0')
-    expect(pz.view.scale).toBeCloseTo(5)
+    expect(pz.view.scale).toBeCloseTo(2)
     key('1')
     expect(pz.view.scale).toBe(1)
     // Wheel up over a point zooms in around it; the default (scrolling) is prevented.

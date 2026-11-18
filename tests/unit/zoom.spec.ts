@@ -5,6 +5,7 @@ import {
   clampScale,
   clampView,
   fitScale,
+  MAX_FIT,
   fitView,
   keyAction,
   panBy,
@@ -28,11 +29,14 @@ describe('zoom arithmetic', () => {
     expect(wide.scale).toBeCloseTo((1000 - 2 * FIT_PADDING) / 2000)
     expect(wide.x).toBeCloseTo(FIT_PADDING)
     expect(wide.y).toBeCloseTo((600 - 500 * wide.scale) / 2)
-    // Small: scaled up to the height.
+    // Small: scaled up to the height, but no more than MAX_FIT.
+    const medium = fitView({ width: 400, height: 400 }, viewport)
+    expect(medium.scale).toBeCloseTo((600 - 2 * FIT_PADDING) / 400)
+    expect(medium.y).toBeCloseTo(FIT_PADDING)
     const small = fitView({ width: 100, height: 100 }, viewport)
-    expect(small.scale).toBeCloseTo((600 - 2 * FIT_PADDING) / 100)
-    expect(small.y).toBeCloseTo(FIT_PADDING)
-    expect(small.x).toBeCloseTo((1000 - 100 * small.scale) / 2)
+    expect(small.scale).toBe(MAX_FIT)
+    expect(small.x).toBeCloseTo((1000 - 100 * MAX_FIT) / 2)
+    expect(small.y).toBeCloseTo((600 - 100 * MAX_FIT) / 2)
     // Nothing to fit: as it is.
     expect(fitScale({ width: 0, height: 10 }, viewport)).toBe(1)
     expect(centredView({ width: 100, height: 50 }, { width: 300, height: 150 }, 1)).toEqual({ x: 100, y: 50, scale: 1 })
