@@ -585,16 +585,41 @@ CSV; по умолчанию первый). Геттеры: `value` (JSON кни
 (атрибутом или там же, где хранит разметку), так же как сохраняет разметку
 по `dsk:change`.
 
+С `uploads` картинки, вставленные, перетащенные или прикреплённые в описание
+карточки, сохраняет хост: на каждую — событие `dsk:upload` с
+`{ file, resolve, reject }`. Хост сохраняет `File` и вызывает
+`resolve({ url, name? })` — в описании появляется картинка с этим адресом —
+или `reject(message)`; учитывается только первый вызов, а без ответа за 60
+секунд — ошибка. Нужен кит, у `UidKanban` которого есть `uploadImage`; со
+старым атрибут ничего не меняет.
+
+```js
+document.addEventListener('dsk:upload', async (e) => {
+  const { file, resolve, reject } = e.detail
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const res = await fetch('/attachments', { method: 'POST', body })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    resolve({ url: (await res.json()).url, name: file.name })
+  } catch (error) {
+    reject(error.message)
+  }
+})
+```
+
 | Атрибут | Свойство | |
 |---|---|---|
 | `src` | `src` | Загрузить разметку по адресу вместо содержимого. |
 | `editable` | `editable` | Перетаскивание, новые и изменённые карточки, вкладка исходника. |
 | `locked` | `locked` | Только чтение, что бы ни говорил `editable`. |
 | `lockable` | `lockable` | Показать кнопку замка. |
+| `uploads` | `uploads` | Картинки в описаниях карточек, хост сохраняет их по `dsk:upload`. |
 | `name` | `name` | Скрытое поле с разметкой, для формы. |
 
 Геттеры: `value` (разметка), `board` (разобранная доска). События:
 `dsk:change` `{ source }`, `dsk:lock` `{ locked }`, `dsk:open` `{ card }`,
+`dsk:upload` `{ file, resolve, reject }`,
 `dsk:load` `{ problems }`, `dsk:error` `{ message }`.
 
 ## `<dsk-calendar>`

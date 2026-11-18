@@ -49,7 +49,7 @@ video; the markdown's diagram is live; the editor submits HTML with the form.
 | `<dsk-asyncapi>` | AsyncAPI 2.x / 3.0 reference of an event-driven API | `@dskripchenko/openapi` |
 | `<dsk-bpmn>`, `<dsk-dmn>` | BPMN processes and DMN decisions as laid out in the modeler — a view or the editor | [`@dskripchenko/bpmn`](https://github.com/dskripchenko/bpmn) |
 | `<dsk-drawio>` | draw.io files to SVG, page tabs, no Vue loaded | [`@dskripchenko/drawio`](https://github.com/dskripchenko/drawio) |
-| `<dsk-kanban>` | a kanban board written as markup: columns, lanes, tags, WIP limits; drag cards, edit them, a lock | `@dskripchenko/ui` |
+| `<dsk-kanban>` | a kanban board written as markup: columns, lanes, tags, WIP limits; drag cards, edit them, a lock, pictures stored by the host | `@dskripchenko/ui` |
 | `<dsk-calendar>` | events written as markup, with repeats: day, week, month, year, agenda; drag, an event builder, a lock | `@dskripchenko/ui` |
 | `<dsk-board>` | infinite whiteboard: shapes, stickies, frames, connectors, pen — a view, an editor, or a shared board edited in real time | [`@dskripchenko/board`](https://github.com/dskripchenko/board) |
 | `<dsk-sheet>` | spreadsheet: formulas, number formats, charts, `.xlsx` and CSV in and out — a view, an editor, or a workbook edited by several people in real time | [`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet) |

@@ -593,16 +593,41 @@ Schloss, das `dsk:lock` `{ locked }` sendet: der Host speichert das (als
 Attribut oder dort, wo er den Quelltext ablegt), so wie er den Quelltext bei
 `dsk:change` speichert.
 
+Mit `uploads` speichert der Host Bilder, die in die Beschreibung einer Karte
+eingefügt, gezogen oder angehängt werden: jedes ist ein `dsk:upload`-Ereignis
+mit `{ file, resolve, reject }`. Der Host speichert die `File` und ruft
+`resolve({ url, name? })` — die Beschreibung erhält ein Bild mit dieser
+Adresse — oder `reject(message)`; nur der erste Aufruf zählt, keine Antwort
+binnen 60 Sekunden ist ein Fehler. Nötig ist ein Kit, dessen `UidKanban`
+`uploadImage` kennt; mit einem älteren ändert das Attribut nichts.
+
+```js
+document.addEventListener('dsk:upload', async (e) => {
+  const { file, resolve, reject } = e.detail
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const res = await fetch('/attachments', { method: 'POST', body })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    resolve({ url: (await res.json()).url, name: file.name })
+  } catch (error) {
+    reject(error.message)
+  }
+})
+```
+
 | Attribut | Eigenschaft | |
 |---|---|---|
 | `src` | `src` | Das Markup von einer URL statt aus dem Inhalt laden. |
 | `editable` | `editable` | Drag and Drop, neue und geänderte Karten, der Quelltext-Reiter. |
 | `locked` | `locked` | Schreibgeschützt, unabhängig von `editable`. |
 | `lockable` | `lockable` | Die Schloss-Schaltfläche zeigen. |
+| `uploads` | `uploads` | Bilder in Kartenbeschreibungen, vom Host über `dsk:upload` gespeichert. |
 | `name` | `name` | Ein verstecktes Feld mit dem Markup, für ein Formular. |
 
 Getter: `value` (das Markup), `board` (das gelesene Board). Ereignisse:
 `dsk:change` `{ source }`, `dsk:lock` `{ locked }`, `dsk:open` `{ card }`,
+`dsk:upload` `{ file, resolve, reject }`,
 `dsk:load` `{ problems }`, `dsk:error` `{ message }`.
 
 ## `<dsk-calendar>`

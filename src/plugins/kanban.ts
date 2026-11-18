@@ -8,11 +8,18 @@
  * `dsk:lock` with `{ locked }` (the host keeps it, as it keeps the source).
  * `src` — GET → the markup. `name` — a hidden input carries the markup, for a
  * form.
+ *
+ * `uploads` — pictures pasted, dropped or attached into a card's description
+ * are stored by the host: each is `dsk:upload` with `{ file, resolve, reject }`
+ * (upload.ts); the host stores the file and calls `resolve({ url, name? })`,
+ * or `reject(message)`. No answer within 60 s is an error. Needs a kit whose
+ * UidKanban has `uploadImage`; an older one goes without.
  */
 import { shallowRef } from 'vue'
 import type { BlockRenderer, ElementContext, ElementInstance, Host } from '../core/types'
 import { errorText, fetchText, hc, mountElementView, mountView, setupRuntime } from './runtime'
 import { UidKanban, parseKanban } from '@dskripchenko/ui'
+import { acceptsProp, requestUpload, type UploadResult } from './upload'
 
 export function setup(host: Host): void {
   setupRuntime(host)
@@ -54,6 +61,9 @@ export function mountElement(ctx: ElementContext): ElementInstance {
     }
   }
 
+  // Pictures in card descriptions, stored by the host (`uploads`).
+  const uploadImage = (file: File): Promise<UploadResult> => requestUpload(ctx.emit, file)
+
   const v = mountElementView(ctx, (view) => {
     const props = view.props
     if (failure.value) return hc('div', { class: 'dsk-error', role: 'alert' }, failure.value)
@@ -72,6 +82,7 @@ export function mountElement(ctx: ElementContext): ElementInstance {
         ctx.emit('lock', { locked: next })
       },
       onOpen: (card: unknown) => ctx.emit('open', { card }),
+      ...(props.uploads === true && acceptsProp(UidKanban, 'uploadImage') ? { uploadImage } : {}),
     })
   })
 

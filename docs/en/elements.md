@@ -578,16 +578,41 @@ button, which sends `dsk:lock` `{ locked }`: the host saves it (as an
 attribute or wherever it keeps the source), as it saves the source on
 `dsk:change`.
 
+With `uploads`, pictures pasted, dropped or attached into a card's
+description are stored by the host: each is a `dsk:upload` event with
+`{ file, resolve, reject }`. The host stores the `File` and calls
+`resolve({ url, name? })` — the description gets a picture with that
+address — or `reject(message)`; only the first call counts, and no answer
+within 60 seconds is an error. It needs a kit whose `UidKanban` takes
+`uploadImage`; with an older one the attribute changes nothing.
+
+```js
+document.addEventListener('dsk:upload', async (e) => {
+  const { file, resolve, reject } = e.detail
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const res = await fetch('/attachments', { method: 'POST', body })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    resolve({ url: (await res.json()).url, name: file.name })
+  } catch (error) {
+    reject(error.message)
+  }
+})
+```
+
 | Attribute | Property | |
 |---|---|---|
 | `src` | `src` | Fetch the markup from a URL instead of the content. |
 | `editable` | `editable` | Drag and drop, new and changed cards, the source tab. |
 | `locked` | `locked` | Read-only, whatever `editable` says. |
 | `lockable` | `lockable` | Show the lock button. |
+| `uploads` | `uploads` | Pictures in card descriptions, stored by the host through `dsk:upload`. |
 | `name` | `name` | A hidden input with the markup, for a form. |
 
 Getters: `value` (the markup), `board` (the parsed board). Events:
 `dsk:change` `{ source }`, `dsk:lock` `{ locked }`, `dsk:open` `{ card }`,
+`dsk:upload` `{ file, resolve, reject }`,
 `dsk:load` `{ problems }`, `dsk:error` `{ message }`.
 
 ## `<dsk-calendar>`
