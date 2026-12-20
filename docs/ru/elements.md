@@ -178,6 +178,7 @@ timeline, xychart, mindmap — рендерится в SVG через `@dskripch
 | `src` | `src` | Скачать исходник по URL вместо содержимого. |
 | `label` | `label` | Доступный заголовок SVG. |
 | `syntax` | `syntax` | `mermaid`, `plantuml`, `dot`, `d2`, `dbml`, `structurizr` или `wardley`; без него — по тексту источника. |
+| `view` | `view` | Structurizr: ключ или заголовок рисуемого представления; без него — первое. |
 
 Геттер: `svg` (элемент `<svg>`). События: `dsk:render` `{ type, width, height }`;
 `dsk:error` `{ message, line, column, hint }` — элемент также показывает

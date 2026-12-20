@@ -1002,6 +1002,8 @@ for (const browserName of Object.keys(browsers)) {
         return {
           puml: !!q('#puml svg'),
           dot: !!q('#dot svg'),
+          wsFirst: (q('#ws-first svg')?.textContent ?? '').includes('Borrows'),
+          wsView: (q('#ws-second svg')?.textContent ?? '').includes('Archive'),
           bpmn: !!q('#bpmn [data-element-id="Task_Check"]') && !!q('#bpmn .bpmn-ed-highlight'),
           editor: !!q('#bpmn-edit [data-palette]') && !!q('#bpmn-edit .bpmn-props'),
           input: (q('#bpmn-edit input[name="process"]')?.value ?? '').includes('definitions'),
@@ -1013,6 +1015,7 @@ for (const browserName of Object.keys(browsers)) {
         }
       })
       check(`${tag}: <dsk-diagram> draws PlantUML and DOT`, r.puml && r.dot, JSON.stringify(r))
+      check(`${tag}: <dsk-diagram view> draws the Structurizr view asked for`, r.wsFirst && r.wsView, JSON.stringify(r))
       check(`${tag}: <dsk-bpmn> shows a process with a highlight`, r.bpmn)
       check(`${tag}: <dsk-bpmn editable> is the editor, its XML in the form`, r.editor && r.input, JSON.stringify(r))
       check(`${tag}: <dsk-dmn> shows the decision diagram`, r.dmn)

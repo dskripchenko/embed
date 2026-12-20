@@ -54,12 +54,13 @@ export function mountElement(ctx: ElementContext): ElementInstance {
       return
     }
     if (gen !== generation) return
-    const key = `${label ?? ''}\n${code}`
+    const view = typeof props.view === 'string' && props.view !== '' ? props.view : undefined
+    const key = `${label ?? ''}\n${view ?? ''}\n${code}`
     if (key === lastKey) return
     lastKey = key
     try {
       const syntax = typeof props.syntax === 'string' ? (props.syntax as Syntax) : undefined
-      const result = render(code, { idPrefix: `dsk-dg-${++sequence}`, ...(syntax ? { syntax } : {}), ...(label ? { title: label } : {}) })
+      const result = render(code, { idPrefix: `dsk-dg-${++sequence}`, ...(syntax ? { syntax } : {}), ...(view ? { view } : {}), ...(label ? { title: label } : {}) })
       box.innerHTML = result.svg
       ctx.emit('render', { type: result.type, width: result.width, height: result.height })
     } catch (error) {

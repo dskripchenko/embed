@@ -43,8 +43,8 @@ const svg = (body: string) =>
 const ICONS = {
   zoomOut: svg('<path d="M5 12h14"/>'),
   zoomIn: svg('<path d="M12 5v14M5 12h14"/>'),
-  // A picture inside a frame — not the full-screen button's corner brackets.
-  fit: svg('<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="7" y="9" width="10" height="6" rx="1"/>'),
+  // A locator — not the full-screen button's corner brackets.
+  fit: svg('<path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>'),
   // 1:1
   actual: svg('<path d="M4.5 9.5 6.5 8v8M15.5 9.5 17.5 8v8"/><path d="M11 10.5h.01M11 14.5h.01" stroke-width="2.5"/>'),
 }

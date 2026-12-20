@@ -18,26 +18,26 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/bpmn':
-        specifier: 0.4.1
-        version: 0.4.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 0.4.3
+        version: 0.4.3(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/diagrams':
-        specifier: 1.3.4
-        version: 1.3.4
+        specifier: 1.5.0
+        version: 1.5.0
       '@dskripchenko/drawio':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@dskripchenko/flow':
-        specifier: 1.2.0
-        version: 1.2.0(@dskripchenko/diagrams@1.3.4)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 1.5.3
+        version: 1.5.3(@dskripchenko/diagrams@1.5.0)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/markdown-editor':
         specifier: 0.9.0
         version: 0.9.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/math':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@dskripchenko/openapi':
-        specifier: 1.3.1
-        version: 1.3.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 1.3.2
+        version: 1.3.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/sheet':
         specifier: 1.0.0
         version: 1.0.0(vue@3.5.44(typescript@6.0.3))
@@ -264,8 +264,8 @@ packages:
       vue:
         optional: true
 
-  '@dskripchenko/bpmn@0.4.1':
-    resolution: {integrity: sha512-QsNBAKG+4mMdhiWQJ/j9O1qSDK7u2h5YPHSxH/Wgnj256g0Cjo8RfZTJ+vkC4GYt4IDVL70e1QdN4S3+4CcJqg==}
+  '@dskripchenko/bpmn@0.4.3':
+    resolution: {integrity: sha512-4uQ/dOGCE5yPoceXUDs+uO2hadoe9F6pXUUhsT1xDKUIhSu9jUA4zfH+e0gOMG3+CAsNgCrZSWlXzxfqa6a90A==}
     engines: {node: '>=20'}
     peerDependencies:
       '@dskripchenko/ui': ^1.17.0
@@ -276,16 +276,16 @@ packages:
       vue:
         optional: true
 
-  '@dskripchenko/diagrams@1.3.4':
-    resolution: {integrity: sha512-HAMtMPCbdzwNP72jb3RWAUVvHCXwrXKr0gEAggcCv6sBaJ5rUsGx5Tz34FnxTW+7SFOjBHts1WWZoL3x+FvFOg==}
+  '@dskripchenko/diagrams@1.5.0':
+    resolution: {integrity: sha512-i6r7LOOxYdPqKkq5nSU3P/Kpu0pxqs9M/zJLyJwmZTWHtczVTN4pVpZa2/5AOKrxH6lgl6o/av7Yxa2VOl16Bg==}
     engines: {node: '>=20'}
 
-  '@dskripchenko/drawio@0.1.0':
-    resolution: {integrity: sha512-QJ0rAPq6sItt/dy0oKAfI/2DGS+/kjgC2+h5kl+QyZlcqntkW6fHaK98MXEwSC5YDC9cvbRA2aoy8PeKWg4SFA==}
+  '@dskripchenko/drawio@0.1.1':
+    resolution: {integrity: sha512-IXq4VFvfSL/T1gC4nz9thjQPKnKFE6lG4s0Q3akggw6aia/KO0jfAIvXlLjJ8jWVBTS70mVUX47Q7iU1f9XXbg==}
     engines: {node: '>=20'}
 
-  '@dskripchenko/flow@1.2.0':
-    resolution: {integrity: sha512-4KfI61U55sVSwZuraL+aj9yfZiSyFO2uOwZvEawR+GcU94EW8Dn9U57bUU4rjsQnATcHrLfMy+xnd62KXIIUSA==}
+  '@dskripchenko/flow@1.5.3':
+    resolution: {integrity: sha512-u/JvNlgpDB2tErb2vdn/vRkfl0iIF7PxoFKFWYczPzMJjbstlmJe+0EGsw4qMYKmLQo0wJIUBMhtNtTDE584pA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@dskripchenko/diagrams': ^1.1.0
@@ -307,12 +307,12 @@ packages:
       '@dskripchenko/wysiwyg': ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0
       vue: ^3.4.0
 
-  '@dskripchenko/math@0.1.0':
-    resolution: {integrity: sha512-M87c5BAvDsYRZviaXHFkQWK/0a++xkVbidB+loqS5cHTXIyyD5yoHLMHFDqMLlLEyvMOOuJeMRPRjvoYyiilRw==}
+  '@dskripchenko/math@0.1.1':
+    resolution: {integrity: sha512-UyqMGMrDqpo2j/WzookwUT/Xi6yiPpLGzu1zutzq6luN4/JhFlW0Jv2J68WS9coDGrqgB7REhQ6M/ZQceV9IGA==}
     engines: {node: '>=20'}
 
-  '@dskripchenko/openapi@1.3.1':
-    resolution: {integrity: sha512-wwPXmsME6bmdKRJiTHFCtwmQKceGQzUagPT9337HN65NfdRMzcXis3Dbn0rqieFWOCJaD16V6LguKOkmMvCUFw==}
+  '@dskripchenko/openapi@1.3.2':
+    resolution: {integrity: sha512-YmC3SZ0yE4PunA/dU/z93rM8wI+1U3E/aa+cXrYbzAPq+qMmg0yaYSJN5k7LYoDdy7RtBzY79rDOPpxRQABB+Q==}
     engines: {node: '>=20'}
     peerDependencies:
       '@dskripchenko/ui': ^1.13.0
@@ -1794,18 +1794,18 @@ snapshots:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/bpmn@0.4.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/bpmn@0.4.3(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     optionalDependencies:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/diagrams@1.3.4': {}
+  '@dskripchenko/diagrams@1.5.0': {}
 
-  '@dskripchenko/drawio@0.1.0': {}
+  '@dskripchenko/drawio@0.1.1': {}
 
-  '@dskripchenko/flow@1.2.0(@dskripchenko/diagrams@1.3.4)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/flow@1.5.3(@dskripchenko/diagrams@1.5.0)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     optionalDependencies:
-      '@dskripchenko/diagrams': 1.3.4
+      '@dskripchenko/diagrams': 1.5.0
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
@@ -1815,9 +1815,9 @@ snapshots:
       '@dskripchenko/wysiwyg': 0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/math@0.1.0': {}
+  '@dskripchenko/math@0.1.1': {}
 
-  '@dskripchenko/openapi@1.3.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/openapi@1.3.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     optionalDependencies:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
@@ -1830,14 +1830,14 @@ snapshots:
 
   '@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3))':
     dependencies:
-      '@dskripchenko/math': 0.1.0
+      '@dskripchenko/math': 0.1.1
       '@dskripchenko/syntax': 0.4.1
       lucide-vue-next: 0.460.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
   '@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
-      '@dskripchenko/math': 0.1.0
+      '@dskripchenko/math': 0.1.1
       '@dskripchenko/syntax': 0.4.1
       vue: 3.5.44(typescript@6.0.3)
     optionalDependencies:

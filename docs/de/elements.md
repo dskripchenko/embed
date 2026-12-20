@@ -178,6 +178,7 @@ ab; überschreiben Sie beliebige davon in Ihrem CSS).
 | `src` | `src` | Den Quelltext von einer URL holen statt aus dem Inhalt. |
 | `label` | `label` | Der zugängliche Titel des SVG. |
 | `syntax` | `syntax` | `mermaid`, `plantuml`, `dot`, `d2`, `dbml`, `structurizr` oder `wardley`; ohne Angabe aus der Quelle erkannt. |
+| `view` | `view` | Structurizr: Schlüssel oder Titel der zu zeichnenden Sicht; ohne Angabe die erste. |
 
 Getter: `svg` (das `<svg>`-Element). Events: `dsk:render` `{ type, width, height }`;
 `dsk:error` `{ message, line, column, hint }` — das Element zeigt die Meldung
