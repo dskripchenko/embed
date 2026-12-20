@@ -32,6 +32,22 @@ Bob --> Alice : hi
   }
 }</script>
     </dsk-diagram>
+    <dsk-diagram id="ws-group">
+      <script type="text/plain">workspace {
+  model {
+    group "Readers" {
+      u = person "Member"
+    }
+    s = softwareSystem "Library"
+    u -> s "Borrows"
+  }
+  views {
+    systemContext s "context" {
+      include *
+    }
+  }
+}</script>
+    </dsk-diagram>
     <dsk-diagram id="ws-second" view="landscape">
       <script type="text/plain">workspace {
   model {
