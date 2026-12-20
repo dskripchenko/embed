@@ -63,7 +63,7 @@ Zoom in Prozent, +, „Einpassen" und „100%"; die Tasten `+` `−`, `0`
 ist das Bild wie zuvor. Flows, Boards und BPMN/DMN zoomen selbst; die
 Zoom-Schaltflächen werden nicht gedruckt.
 
-- `fullscreen="false"` — keine Schaltfläche.
+- `fullscreen="false"` — keine Schaltfläche. Die Schaltfläche sitzt bei jedem Widget unten rechts; die eigenen Bedienelemente dort (Zoom der Tafel, Zoom von BPMN und DMN) machen ihr Platz.
 - Methoden `enterFullscreen()`, `exitFullscreen()`; Getter `fullscreen`.
 - Event `dsk:fullscreen` `{ active }`.
 
@@ -457,7 +457,7 @@ Seite.
 | `fullscreen` | — | `false` entfernt die Vollbild-Schaltfläche. |
 | — | `labels` | Texte der Oberfläche (nur per Skript). |
 
-**Größe.** Die untere rechte Ecke der Tabelle ist ein Griff: Ziehen macht die Tabelle breiter und höher, solange die Seite offen ist (`width` und `height` bleiben die des Autors). Oben rechts sitzt die Vollbild-Schaltfläche; im Vollbild füllt die Tabelle den Bildschirm, die gezogene Größe tritt zurück. Methoden `enterFullscreen()`, `exitFullscreen()`, Getter `fullscreen`, Ereignis `dsk:fullscreen`.
+**Größe.** Die untere rechte Ecke der Tabelle ist ein Griff: Ziehen macht die Tabelle breiter und höher, solange die Seite offen ist (`width` und `height` bleiben die des Autors). Daneben, in der Blattleiste, sitzt die Vollbild-Schaltfläche; im Vollbild füllt die Tabelle den Bildschirm, die gezogene Größe tritt zurück. Methoden `enterFullscreen()`, `exitFullscreen()`, Getter `fullscreen`, Ereignis `dsk:fullscreen`.
 
 Methoden: `toXlsx()` (ein Promise der Dateibytes), `toCsv(sheetName?)` (das
 Blatt als CSV; standardmäßig das erste). Getter: `value` (das JSON der Mappe

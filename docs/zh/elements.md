@@ -49,7 +49,7 @@
 `1`（100%）和方向键（按住 Shift 移动更远）。退出全屏后图片恢复原样。
 流程图、白板和 BPMN/DMN 自带缩放；缩放控件不会被打印。
 
-- `fullscreen="false"` — 不显示按钮。
+- `fullscreen="false"` — 不显示按钮。所有组件的按钮都在右下角；组件自己在那里的控件（白板缩放、BPMN 与 DMN 缩放）会让出位置。
 - 方法 `enterFullscreen()`、`exitFullscreen()`；Getter `fullscreen`。
 - 事件 `dsk:fullscreen` `{ active }`。
 
@@ -409,7 +409,7 @@ Getter：`svg`（`<svg>` 元素）。事件：`dsk:render` `{ type, width, heigh
 | `fullscreen` | — | `false` 去掉全屏按钮。 |
 | — | `labels` | 界面文字（仅脚本）。 |
 
-**尺寸。** 表格右下角是拖动柄：拖动可在页面打开期间让表格更宽更高（`width` 和 `height` 仍由作者设定）。右上角有全屏按钮；全屏时表格占满屏幕，拖动设置的尺寸暂时不用。方法 `enterFullscreen()`、`exitFullscreen()`，Getter `fullscreen`，事件 `dsk:fullscreen`。
+**尺寸。** 表格右下角是拖动柄：拖动可在页面打开期间让表格更宽更高（`width` 和 `height` 仍由作者设定）。旁边的工作表标签栏里有全屏按钮；全屏时表格占满屏幕，拖动设置的尺寸暂时不用。方法 `enterFullscreen()`、`exitFullscreen()`，Getter `fullscreen`，事件 `dsk:fullscreen`。
 
 方法：`toXlsx()`（返回文件字节的 Promise）、`toCsv(sheetName?)`（把工作表导出为 CSV，默认第一张）。
 Getter：`value`（工作簿的 JSON 字符串）、`workbook`（同样内容的对象）。
