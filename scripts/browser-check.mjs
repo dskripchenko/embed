@@ -71,7 +71,7 @@ async function open(browserName, path, { viewport = DESKTOP, phone = false } = {
 /** Waits until every element on the page is ready (or failed). */
 async function settle(page, timeout = 20000) {
   await page.waitForFunction(
-    () => [...document.querySelectorAll('dsk-video,dsk-audio,dsk-diagram,dsk-openapi,dsk-flow,dsk-board,dsk-markdown,dsk-editor,dsk-bpmn,dsk-dmn,dsk-drawio,dsk-asyncapi')]
+    () => [...document.querySelectorAll('dsk-video,dsk-audio,dsk-diagram,dsk-openapi,dsk-flow,dsk-board,dsk-markdown,dsk-editor,dsk-bpmn,dsk-dmn,dsk-drawio,dsk-asyncapi,dsk-sheet')]
       .filter((e) => e.getAttribute('loading') !== 'lazy' || e.hasAttribute('data-dsk-state'))
       .every((e) => ['ready', 'error'].includes(e.getAttribute('data-dsk-state'))),
     null,
@@ -935,6 +935,59 @@ for (const browserName of Object.keys(browsers)) {
   }
 }
 
+// ---------------------------------------------------------------- sheet: a view, an .xlsx file, an editor, a markdown block
+for (const browserName of Object.keys(browsers)) {
+  for (const variant of ['loader', 'bundle']) {
+    const tag = `${browserName}/${variant}/sheet`
+    if (!wants(tag)) continue
+    const { page, errors, close } = await open(browserName, `/sheet.html?embed=${variant}`)
+    try {
+      await settle(page, 40000)
+      const r = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s)
+        const all = (s) => document.querySelectorAll(s).length
+        return {
+          view: !!q('#view .dsk-sheet'),
+          viewBar: !!q('#view .dsk-sheet__toolbar'),
+          viewCell: q('#view')?.workbook?.sheets[0]?.cells?.C3?.v,
+          file: q('#file')?.workbook?.sheets.map((sh) => [sh.name, sh.cells?.A3?.v]),
+          fileTabs: all('#file .dsk-sheet__tab'),
+          editBar: !!q('#edit .dsk-sheet__toolbar'),
+          block: all('#md .uid-markdown__block[data-language="sheet"] .dsk-sheet') === 1 && (q('#md .uid-markdown__block[data-language="sheet"]')?.getBoundingClientRect().height ?? 0) > 100,
+        }
+      })
+      check(`${tag}: <dsk-sheet> draws a CSV table read-only`, r.view && !r.viewBar && r.viewCell === 'Closed', JSON.stringify([r.view, r.viewBar]))
+      check(`${tag}: src opens an .xlsx file (a tab for each visible sheet)`, r.file?.length === 3 && r.file[0][0] === 'Sales & Co' && r.file[0][1] === 'South & <b>' && r.fileTabs === 2, JSON.stringify([r.fileTabs, r.file]))
+      check(`${tag}: editable has the toolbar`, r.editBar)
+      check(`${tag}: a \`\`\`sheet block in markdown`, r.block)
+
+      // Edit: a formula typed into a cell reaches the form input and the element's value.
+      await page.locator('#edit').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      const name = page.locator('#edit .dsk-sheet__name')
+      await name.fill('B4')
+      await name.press('Enter')
+      await page.keyboard.type('=SUM(B2:B3)')
+      await page.keyboard.press('Enter')
+      await sleep(700)
+      const e = await page.evaluate(async () => {
+        const el = document.querySelector('#edit')
+        const input = el.querySelector('input[name=book]')?.value ?? ''
+        const bytes = await el.toXlsx()
+        return { input, value: el.value, csv: el.toCsv(), pk: bytes[0] === 0x50 && bytes[1] === 0x4b }
+      })
+      check(`${tag}: editing a cell fills the form input and the value`, /SUM\(B2:B3\)/.test(e.input) && e.value === e.input, e.input.slice(0, 120))
+      check(`${tag}: toCsv() gives the sheet and toXlsx() a zip`, e.csv.includes('Pens,3') && e.csv.includes('7') && e.pk, JSON.stringify(e.csv))
+      const vue = await oneVue(page)
+      check(`${tag}: one Vue`, vue.contexts <= 1 && vue.versions.length <= 1, JSON.stringify(vue))
+      if (browserName === 'chromium' && variant === 'loader') await shot(page, 'sheet-desktop-light')
+      check(`${tag}: no console errors`, errors.length === 0, errors.slice(0, 5).join(' | '))
+    } catch (error) {
+      check(`${tag}: ran to the end`, false, error.message.split('\n')[0])
+    } finally {
+      await close()
+    }
+  }
+}
 // ---------------------------------------------------------------- notations: PlantUML, DOT, BPMN, DMN, draw.io, AsyncAPI
 for (const browserName of Object.keys(browsers)) {
   for (const variant of ['loader', 'bundle']) {

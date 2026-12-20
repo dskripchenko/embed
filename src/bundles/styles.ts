@@ -8,5 +8,6 @@ import editor from '@dskripchenko/wysiwyg/style.css?inline'
 import markdownEditor from '@dskripchenko/markdown-editor/style.css?inline'
 import board from '@dskripchenko/board/style.css?inline'
 import bpmn from '@dskripchenko/bpmn/style.css?inline'
+import sheet from '@dskripchenko/sheet/style.css?inline'
 
-export const STYLES = { tokens, themes, kit, openapi, flow, editor, markdownEditor, board, bpmn } as const
+export const STYLES = { tokens, themes, kit, openapi, flow, editor, markdownEditor, board, bpmn, sheet } as const

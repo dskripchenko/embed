@@ -33,6 +33,8 @@ export const RUNTIME_FILES: Readonly<Record<string, readonly [string, string]>> 
   '@dskripchenko/bpmn': ['@dskripchenko/bpmn', 'dist/index.mjs'],
   '@dskripchenko/bpmn/vue': ['@dskripchenko/bpmn', 'dist/vue.mjs'],
   '@dskripchenko/drawio': ['@dskripchenko/drawio', 'dist/index.mjs'],
+  '@dskripchenko/sheet': ['@dskripchenko/sheet', 'dist/index.mjs'],
+  '@dskripchenko/sheet/vue': ['@dskripchenko/sheet', 'dist/vue.mjs'],
 }
 
 /** Stylesheets of the runtime packages: [package, path]. */
@@ -44,6 +46,7 @@ export const RUNTIME_STYLES: Readonly<Record<string, readonly [string, string]>>
   flow: ['@dskripchenko/flow', 'dist/style.css'],
   board: ['@dskripchenko/board', 'dist/style.css'],
   bpmn: ['@dskripchenko/bpmn', 'dist/style.css'],
+  sheet: ['@dskripchenko/sheet', 'dist/style.css'],
   editor: ['@dskripchenko/wysiwyg', 'dist/style.css'],
   markdownEditor: ['@dskripchenko/markdown-editor', 'dist/style.css'],
 }

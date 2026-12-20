@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>embed — spreadsheets</title>
+  <script src="{{EMBED_SRC}}"></script>
+  <style>body { font: 14px system-ui, sans-serif; margin: 16px; } section { margin: 16px 0; }</style>
+</head>
+<body>
+  <section>
+    <dsk-sheet id="view" height="220">
+      <script type="text/plain">Region,Total,Status
+North,1000.5,Open
+South,2001,Closed</script>
+    </dsk-sheet>
+  </section>
+  <section>
+    <dsk-sheet id="file" src="/fixtures/sheet/reference.xlsx" height="260"></dsk-sheet>
+  </section>
+  <section>
+    <form id="form">
+      <dsk-sheet id="edit" editable name="book" height="300">
+        <script type="text/plain">Item,Qty
+Pens,3
+Ink,4</script>
+      </dsk-sheet>
+    </form>
+  </section>
+  <section>
+    <dsk-markdown id="md">
+      <script type="text/plain">Prices:
+
+```sheet
+Item,Price
+Tea,3.5
+Coffee,4
+```</script>
+    </dsk-markdown>
+  </section>
+</body>
+</html>

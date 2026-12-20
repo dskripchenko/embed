@@ -35,6 +35,7 @@ kann also aufgerufen werden, sobald der Inhalt auf der Seite ist.
 | `<dsk-video>`, ```` ```video ```` | das Posterbild (sonst das Bild auf dem Schirm), der Titel, die Adresse, die Kapitel mit ihren Zeiten |
 | `<dsk-audio>`, ```` ```audio ```` | Titel und Adresse oder die Playlist |
 | `<dsk-kanban>`, `<dsk-calendar>` | das Board oder der gezeigte Zeitraum, ohne Filter, Umschalter, Pfeile oder Sperre |
+| `<dsk-sheet>`, ```` ```sheet ```` | wie auf dem Bildschirm: der sichtbare Teil des Gitters |
 | `<dsk-markdown>` | einspaltig ohne Inhaltsverzeichnis; Code bricht um; Blöcke werden nicht über Blätter getrennt |
 
 Nie auf Papier: der Vollbildknopf, Werkzeugleisten und die Bedienelemente des

@@ -34,6 +34,7 @@ to a part of the page.
 | `<dsk-video>`, ```` ```video ```` | the poster (else the frame on screen), the title, the address, the chapters with their times |
 | `<dsk-audio>`, ```` ```audio ```` | the title and address, or the playlist |
 | `<dsk-kanban>`, `<dsk-calendar>` | the board or the period shown, without filters, switches, arrows or the lock |
+| `<dsk-sheet>`, ```` ```sheet ```` | as shown: the part of the grid in view |
 | `<dsk-markdown>` | one column without its table of contents; code wraps; blocks are not split across sheets |
 
 Never on paper: the full-screen button, toolbars and the kit's controls.

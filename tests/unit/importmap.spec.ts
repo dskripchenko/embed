@@ -14,6 +14,7 @@ const VERSIONS = {
   '@dskripchenko/board': '0.2.0',
   '@dskripchenko/bpmn': '0.4.0',
   '@dskripchenko/drawio': '0.1.0',
+  '@dskripchenko/sheet': '1.0.0',
 }
 const CDN = 'https://cdn.jsdelivr.net/npm/'
 

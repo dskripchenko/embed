@@ -61,7 +61,7 @@ export type BlockRenderer = (code: string, ctx: BlockContext) => BlockResult | P
 export type BlockRendererInput = BlockRenderer | BlockResult
 
 /** Names of the lazily loaded plugin modules. */
-export type PluginName = 'media' | 'diagram' | 'openapi' | 'flow' | 'markdown' | 'editor' | 'board' | 'bpmn' | 'drawio' | 'kanban' | 'calendar'
+export type PluginName = 'media' | 'diagram' | 'openapi' | 'flow' | 'markdown' | 'editor' | 'board' | 'bpmn' | 'drawio' | 'kanban' | 'calendar' | 'sheet'
 
 /** What an element gives its plugin. */
 export interface ElementContext {

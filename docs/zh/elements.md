@@ -348,6 +348,67 @@ Getter：`svg`（`<svg>` 元素）。事件：`dsk:render` `{ type, width, heigh
 事件：`dsk:change` `{ board, ops, origin }`；`dsk:select` `{ ids }`；
 `dsk:load` `{ objects }`。
 
+## `<dsk-sheet>`
+
+电子表格（[`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet)）：
+公式、数字格式、条件格式、数据验证、图表、冻结窗格、合并单元格、筛选。默认是只读视图；
+`editable` 启用编辑器（工具栏、编辑栏、工作表标签、撤销，可导入和导出 `.xlsx` 与 CSV）；
+`sheet-url` 则让它成为多人同时编辑的工作簿。
+
+```html
+<!-- 来自 CSV 的表格，只读 -->
+<dsk-sheet height="260">
+  <script type="text/plain">
+    地区,合计,状态
+    北,1000.5,开放
+    南,2001,关闭
+  </script>
+</dsk-sheet>
+
+<!-- 服务器上的 .xlsx 文件 -->
+<dsk-sheet src="/reports/q3.xlsx" height="480"></dsk-sheet>
+
+<!-- 表单中的编辑器：工作簿的 JSON 写入隐藏输入框 -->
+<form method="post">
+  <dsk-sheet editable name="book"></dsk-sheet>
+</form>
+
+<!-- 共享工作簿：通过服务器实时协同编辑 -->
+<dsk-sheet sheet-url="/api/sheets/42" user-name="Anna" user-color="#ec4899"></dsk-sheet>
+```
+
+**`src` 和内容可以是什么。** `.xlsx` 文件（根据开头的字节与文本区分）、JSON 格式的工作簿
+（包中 `Session` 的 `toJSON()`）或 CSV。空元素就是空工作簿。`.xlsx` 在浏览器中读取；
+工作簿无法容纳的内容（数据透视表、批注、图片）会被丢弃，并列在 `dsk:load` 的 `warnings` 中。
+
+**共享工作簿**按[该包的 HTTP 约定](https://github.com/dskripchenko/sheet/blob/main/docs/zh/collaboration.md)
+与 `sheet-url` 通信：`GET {base}/snapshot`、`POST {base}/batches`、
+`GET {base}/batches?after=N`（长轮询）、`POST {base}/presence`。请求会带上页面的 Cookie。
+
+| 属性 | 对应的 property | |
+|---|---|---|
+| `src` | `src` | 文件的 URL：`.xlsx`、JSON 或 CSV。元素的文本（`<script type="text/plain">` 中的 CSV 或 JSON）同样可用。 |
+| `sheet-url` | `sheetUrl` | 共享工作簿的基础 URL：协同编辑（优先于 `src`）。 |
+| `poll-interval` | `pollInterval` | 共享工作簿：每 N 毫秒询问一次变更（至少 250），代替长轮询。 |
+| — | `provider` | 任何其他传输层（仅脚本）：一个 `SheetProvider`。 |
+| `editable` | `editable` | 编辑器（针对文件或内容；共享工作簿始终可编辑）。 |
+| `locked` | `locked` | 编辑器，但什么都改不了。 |
+| `toolbar`、`form-bar`、`tabs`、`status-bar` | `toolbar`、`formulaBar`、`tabs`、`statusBar` | 显示或隐藏界面的某一部分（默认 `true`）。 |
+| `name` | `name` | 在元素内保留一个带工作簿 JSON 的隐藏 `<input name>`，普通表单会一并提交。 |
+| `file-name` | `fileName` | 编辑器的下载按钮给文件起的名字（不含扩展名）。 |
+| `currency` | `currency` | 工具栏货币格式所用的货币。 |
+| `user-name`、`user-color`、`user-id` | 驼峰命名 | 谁在编辑：共享工作簿中其他人会看到。 |
+| `height` | `height` | 默认 480；或 CSS 变量 `--dsk-sheet-height`。 |
+| — | `labels` | 界面文字（仅脚本）。 |
+
+方法：`toXlsx()`（返回文件字节的 Promise）、`toCsv(sheetName?)`（把工作表导出为 CSV，默认第一张）。
+Getter：`value`（工作簿的 JSON 字符串）、`workbook`（同样内容的对象）。
+
+事件：`dsk:load` `{ sheets, warnings }`；`dsk:change` `{ workbook }`（最后一次编辑之后片刻）；
+`dsk:error` `{ message }`。
+
+界面语言跟随页面的语言（英语或俄语）；`labels` 可替换任意文字，其他语言即由此接入。
+
 ## `<dsk-bpmn>` 与 `<dsk-dmn>`
 
 ```html

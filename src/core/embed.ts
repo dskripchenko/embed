@@ -12,7 +12,7 @@ import { renderBlocks, unrenderBlocks, type RenderBlocksOptions } from './render
 import type { BlockRegistry, BlockRendererInput, ConfigInput, EmbedConfig, Host, PluginModule, PluginName } from './types'
 import type { ImportMap } from './importmap'
 
-export const ALL_PLUGINS: readonly PluginName[] = ['media', 'diagram', 'openapi', 'flow', 'markdown', 'editor', 'board', 'bpmn', 'drawio', 'kanban', 'calendar']
+export const ALL_PLUGINS: readonly PluginName[] = ['media', 'diagram', 'openapi', 'flow', 'markdown', 'editor', 'board', 'bpmn', 'drawio', 'kanban', 'calendar', 'sheet']
 
 /** Which plugin draws each built-in fence language. */
 export const BUILTIN_BLOCKS: Readonly<Record<string, PluginName>> = {
@@ -32,6 +32,7 @@ export const BUILTIN_BLOCKS: Readonly<Record<string, PluginName>> = {
   drawio: 'drawio',
   kanban: 'kanban',
   calendar: 'calendar',
+  sheet: 'sheet',
   flow: 'flow',
   board: 'board',
   video: 'media',
