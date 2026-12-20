@@ -1,5 +1,16 @@
 # @dskripchenko/embed
 
+## 1.23.0
+
+### Minor Changes
+
+- 43a858a: Pan and zoom in full screen for static pictures — `<dsk-diagram>` and the page shown in `<dsk-drawio>`. The picture opens fitted to the screen (a small one enlarged at most twice); the wheel, a trackpad pinch or two fingers zoom around the pointer, a drag moves it, a double click zooms in; controls bottom right (−, the zoom in percent, +, "fit", "100%") and the keys `+` `−` `0` `1` and the arrows. Escape still leaves full screen, and the picture comes back as it was. The zoom is a CSS transform on a wrapper, so an SVG stays sharp; the controls follow the theme and are not printed. The full-screen background (and the selected draw.io page tab) now takes the kit's `--uid-surface-base` and turns dark with the dark theme; a draw.io page keeps white paper.
+- 43a858a: `<dsk-kanban uploads>`: pictures pasted, dropped or attached into a card's description are stored by the host. Each is a `dsk:upload` event with `{ file, resolve, reject }`; the host stores the `File` and calls `resolve({ url, name? })` or `reject(message)` — the first call counts, and no answer within 60 s is an error. It takes effect with a kit whose `UidKanban` has the `uploadImage` prop; an older kit is given nothing it does not know.
+- 43a858a: The kit is `@dskripchenko/ui` 1.68.0 and the board is `@dskripchenko/board` 0.4.0. `<dsk-calendar>` events take a colour (`{color: pink}` or `{color: #3a7}`, a row of swatches in the builder). `<dsk-kanban>` has lanes, links in cards turn into anchors, and pictures pasted or dropped into a card description go through `uploads`. `<dsk-board>` shows quick-connect dots on a selected object: a click adds a connected copy, Ctrl+Z reverts it.
+- 4a626b2: `<dsk-sheet>`: a full-screen button (`fullscreen="false"` removes it), a `width` attribute and a handle in the bottom right corner to drag the table wider and taller. Full screen now takes the page's theme: its background was the token `--uid-surface`, which the kit does not have, so a dark page got a white screen around a dark diagram. It is `--uid-surface-base` now, in `fullscreen.css` and for the tabs of `<dsk-drawio>`.
+  
+  The focus ring of the kit's controls no longer doubles: the loader's rule for `:focus-visible` claimed zero specificity but tied with a component's own `outline: none`, so a focused tags input had a ring on the field inside the ring of its frame. It is wrapped in `:where()` now.
+
 ## 1.22.0
 
 ### Minor Changes
