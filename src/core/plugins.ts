@@ -16,4 +16,5 @@ export const PLUGIN_STYLES: Readonly<Record<PluginName, readonly StyleName[]>> =
   drawio: ['tokens', 'themes'],
   kanban: ['tokens', 'themes', 'kit'],
   calendar: ['tokens', 'themes', 'kit'],
+  sheet: ['tokens', 'themes', 'sheet'],
 }

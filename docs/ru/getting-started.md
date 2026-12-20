@@ -101,6 +101,7 @@ Vue и китом, и определяет он только элементы и
 | `bundles/diagram.js` | 118 КБ |
 | `bundles/board.js` | 120 КБ |
 | `bundles/editor.js` | 205 КБ |
+| `bundles/sheet.js` | 209 КБ |
 | `bundles/openapi.js` | 222 КБ |
 | `bundles/flow.js` | 227 КБ |
 

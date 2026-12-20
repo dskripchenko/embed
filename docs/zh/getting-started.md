@@ -87,6 +87,7 @@ UI 组件库和一套块渲染器，彼此之间通过 DOM 事件通信。
 | `bundles/diagram.js` | 118 KB |
 | `bundles/board.js` | 120 KB |
 | `bundles/editor.js` | 205 KB |
+| `bundles/sheet.js` | 209 KB |
 | `bundles/openapi.js` | 222 KB |
 | `bundles/flow.js` | 227 KB |
 

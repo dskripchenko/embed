@@ -379,6 +379,73 @@ Methods: `fit()`, `select(ids)`, `toPng()` (a `Blob`), `toSvg()`
 Events: `dsk:change` `{ board, ops, origin }`; `dsk:select` `{ ids }`;
 `dsk:load` `{ objects }`.
 
+## `<dsk-sheet>`
+
+A spreadsheet ([`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet)):
+formulas, number formats, conditional formats, validation, charts, frozen
+panes, merged cells, filters. A read-only view by default; `editable` turns on
+the editor (toolbar, formula bar, sheet tabs, undo, `.xlsx` and CSV in and
+out); `sheet-url` makes it a workbook several people edit at once.
+
+```html
+<!-- A table from CSV, read-only -->
+<dsk-sheet height="260">
+  <script type="text/plain">
+    Region,Total,Status
+    North,1000.5,Open
+    South,2001,Closed
+  </script>
+</dsk-sheet>
+
+<!-- An .xlsx file from the server -->
+<dsk-sheet src="/reports/q3.xlsx" height="480"></dsk-sheet>
+
+<!-- An editor in a form: the workbook's JSON goes in a hidden input -->
+<form method="post">
+  <dsk-sheet editable name="book"></dsk-sheet>
+</form>
+
+<!-- A shared workbook: real-time editing through the server -->
+<dsk-sheet sheet-url="/api/sheets/42" user-name="Anna" user-color="#ec4899"></dsk-sheet>
+```
+
+**What `src` and the content may hold.** An `.xlsx` file (told from text by
+its first bytes), a workbook as JSON (the `toJSON()` of the package's
+`Session`) or CSV. An empty element is an empty workbook. The `.xlsx` is read
+in the browser; what a workbook cannot hold (pivot tables, comments, images)
+is dropped and reported in `warnings` of `dsk:load`.
+
+**The shared workbook** talks to `sheet-url` by
+[the HTTP contract of the package](https://github.com/dskripchenko/sheet/blob/main/docs/en/collaboration.md):
+`GET {base}/snapshot`, `POST {base}/batches`, `GET {base}/batches?after=N`
+(long polling), `POST {base}/presence`. Requests carry the page's cookies.
+
+| Attribute | Property | |
+|---|---|---|
+| `src` | `src` | The file's URL: `.xlsx`, JSON or CSV. The element's text (CSV or JSON in a `<script type="text/plain">`) works too. |
+| `sheet-url` | `sheetUrl` | The shared workbook's base URL: collaboration (wins over `src`). |
+| `poll-interval` | `pollInterval` | Shared workbook: ask for changes every N ms (at least 250) instead of long polling. |
+| — | `provider` | Any other transport (script only): a `SheetProvider`. |
+| `editable` | `editable` | The editor (for a file or content; a shared workbook is always edited). |
+| `locked` | `locked` | The editor, but nothing can be changed. |
+| `toolbar`, `form-bar`, `tabs`, `status-bar` | `toolbar`, `formulaBar`, `tabs`, `statusBar` | Show or hide a part of the interface (default `true`). |
+| `name` | `name` | Keeps a hidden `<input name>` with the workbook's JSON inside the element — a plain form submits it. |
+| `file-name` | `fileName` | The name, without extension, that the editor's download buttons give the file. |
+| `currency` | `currency` | The currency of the toolbar's money format. |
+| `user-name`, `user-color`, `user-id` | camelCase | Who edits: shown to the others on a shared workbook. |
+| `height` | `height` | Default 480; or the CSS variable `--dsk-sheet-height`. |
+| — | `labels` | Interface strings (script only). |
+
+Methods: `toXlsx()` (a promise of the file's bytes), `toCsv(sheetName?)`
+(the sheet as CSV; the first one by default). Getters: `value` (the
+workbook's JSON string), `workbook` (the same as an object).
+
+Events: `dsk:load` `{ sheets, warnings }`; `dsk:change` `{ workbook }` (a
+moment after the last edit); `dsk:error` `{ message }`.
+
+The interface language follows the page's locale (English or Russian);
+`labels` replaces any string, which is how other languages go in.
+
 ## `<dsk-bpmn>` and `<dsk-dmn>`
 
 ```html

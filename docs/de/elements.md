@@ -386,6 +386,76 @@ Methoden: `fit()`, `select(ids)`, `toPng()` (ein `Blob`), `toSvg()`
 Events: `dsk:change` `{ board, ops, origin }`; `dsk:select` `{ ids }`;
 `dsk:load` `{ objects }`.
 
+## `<dsk-sheet>`
+
+Eine Tabellenkalkulation ([`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet)):
+Formeln, Zahlenformate, bedingte Formatierung, Datenprüfung, Diagramme,
+fixierte Bereiche, verbundene Zellen, Filter. Standardmäßig eine Ansicht
+zum Lesen; `editable` schaltet den Editor ein (Symbolleiste, Formelleiste,
+Blattregister, Rückgängig, `.xlsx` und CSV ein und aus); `sheet-url` macht
+daraus eine Arbeitsmappe, die mehrere Personen gleichzeitig bearbeiten.
+
+```html
+<!-- Eine Tabelle aus CSV, nur lesen -->
+<dsk-sheet height="260">
+  <script type="text/plain">
+    Region,Summe,Status
+    Nord,1000.5,Offen
+    Süd,2001,Geschlossen
+  </script>
+</dsk-sheet>
+
+<!-- Eine .xlsx-Datei vom Server -->
+<dsk-sheet src="/reports/q3.xlsx" height="480"></dsk-sheet>
+
+<!-- Ein Editor im Formular: das JSON der Mappe geht in ein verstecktes Feld -->
+<form method="post">
+  <dsk-sheet editable name="book"></dsk-sheet>
+</form>
+
+<!-- Eine gemeinsame Mappe: Bearbeitung in Echtzeit über den Server -->
+<dsk-sheet sheet-url="/api/sheets/42" user-name="Anna" user-color="#ec4899"></dsk-sheet>
+```
+
+**Was `src` und der Inhalt enthalten dürfen.** Eine `.xlsx`-Datei (sie wird
+an den ersten Bytes von Text unterschieden), eine Arbeitsmappe als JSON
+(`toJSON()` der `Session` des Pakets) oder CSV. Ein leeres Element ist eine
+leere Mappe. Die `.xlsx` wird im Browser gelesen; was eine Mappe nicht fassen
+kann (Pivot-Tabellen, Kommentare, Bilder), entfällt und wird in `warnings` von
+`dsk:load` gemeldet.
+
+**Die gemeinsame Mappe** spricht mit `sheet-url` nach
+[dem HTTP-Vertrag des Pakets](https://github.com/dskripchenko/sheet/blob/main/docs/de/collaboration.md):
+`GET {base}/snapshot`, `POST {base}/batches`, `GET {base}/batches?after=N`
+(Long Polling), `POST {base}/presence`. Die Anfragen tragen die Cookies der
+Seite.
+
+| Attribut | Eigenschaft | |
+|---|---|---|
+| `src` | `src` | Adresse der Datei: `.xlsx`, JSON oder CSV. Der Text des Elements (CSV oder JSON in `<script type="text/plain">`) geht auch. |
+| `sheet-url` | `sheetUrl` | Basisadresse der gemeinsamen Mappe: Zusammenarbeit (gewinnt gegen `src`). |
+| `poll-interval` | `pollInterval` | Gemeinsame Mappe: alle N ms nach Änderungen fragen (mindestens 250) statt Long Polling. |
+| — | `provider` | Jeder andere Transport (nur per Skript): ein `SheetProvider`. |
+| `editable` | `editable` | Der Editor (für Datei oder Inhalt; eine gemeinsame Mappe wird immer bearbeitet). |
+| `locked` | `locked` | Der Editor, in dem sich nichts ändern lässt. |
+| `toolbar`, `form-bar`, `tabs`, `status-bar` | `toolbar`, `formulaBar`, `tabs`, `statusBar` | Einen Teil der Oberfläche zeigen oder verbergen (Standard `true`). |
+| `name` | `name` | Hält im Element ein verstecktes `<input name>` mit dem JSON der Mappe — ein gewöhnliches Formular sendet es mit. |
+| `file-name` | `fileName` | Der Name ohne Endung, den die Download-Schaltflächen des Editors der Datei geben. |
+| `currency` | `currency` | Die Währung des Geldformats der Symbolleiste. |
+| `user-name`, `user-color`, `user-id` | camelCase | Wer bearbeitet: die anderen sehen es in der gemeinsamen Mappe. |
+| `height` | `height` | Standard 480; oder die CSS-Variable `--dsk-sheet-height`. |
+| — | `labels` | Texte der Oberfläche (nur per Skript). |
+
+Methoden: `toXlsx()` (ein Promise der Dateibytes), `toCsv(sheetName?)` (das
+Blatt als CSV; standardmäßig das erste). Getter: `value` (das JSON der Mappe
+als String), `workbook` (dasselbe als Objekt).
+
+Ereignisse: `dsk:load` `{ sheets, warnings }`; `dsk:change` `{ workbook }`
+(kurz nach der letzten Änderung); `dsk:error` `{ message }`.
+
+Die Sprache der Oberfläche folgt der Sprache der Seite (Englisch oder Russisch);
+`labels` ersetzt beliebige Texte, so kommen andere Sprachen hinein.
+
 ## `<dsk-bpmn>` und `<dsk-dmn>`
 
 ```html

@@ -36,6 +36,7 @@
 :where(dsk-openapi[data-dsk-state='loading'], dsk-asyncapi[data-dsk-state='loading'], dsk-editor[data-dsk-state='loading']) { min-height: 240px; }
 :where(dsk-bpmn[data-dsk-state='loading'], dsk-dmn[data-dsk-state='loading']) { min-height: 480px; }
 :where(dsk-drawio[data-dsk-state='loading']) { min-height: 160px; }
+:where(dsk-sheet[data-dsk-state='loading']) { min-height: 240px; }
 :where(.dsk-block[data-dsk-state='loading']) { min-height: 96px; }
 @keyframes dsk-pulse { 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) {
@@ -153,7 +154,7 @@
 /* Drawn blocks (diagrams, BPMN, DMN, draw.io): the picture is the block's SVG. */
 :where(.dsk-block:has(> svg, > .dsk-dmn-block)) { overflow-x: auto; }
 :where(.dsk-block, .dsk-dmn-block) > svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
-:where(.dsk-flow-frame, .dsk-board-frame, .dsk-bpmn-frame) {
+:where(.dsk-flow-frame, .dsk-board-frame, .dsk-bpmn-frame, .dsk-sheet-frame) {
   position: relative;
   border: 1px solid var(--uid-border-subtle);
   border-radius: var(--uid-radius-md);

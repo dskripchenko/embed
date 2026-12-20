@@ -99,6 +99,7 @@ twice adds nothing.
 | `bundles/diagram.js` | 118 KB |
 | `bundles/board.js` | 120 KB |
 | `bundles/editor.js` | 205 KB |
+| `bundles/sheet.js` | 209 KB |
 | `bundles/openapi.js` | 222 KB |
 | `bundles/flow.js` | 227 KB |
 

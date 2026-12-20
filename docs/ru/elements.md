@@ -383,6 +383,74 @@ DBML, Structurizr DSL и карты Уордли; синтаксис распо�
 События: `dsk:change` `{ board, ops, origin }`; `dsk:select` `{ ids }`;
 `dsk:load` `{ objects }`.
 
+## `<dsk-sheet>`
+
+Электронная таблица ([`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet)):
+формулы, числовые форматы, условное форматирование, проверка данных,
+диаграммы, закреплённые области, объединённые ячейки, фильтры. По умолчанию
+режим просмотра; `editable` включает редактор (панель инструментов, строка
+формул, вкладки листов, отмена, ввод и вывод `.xlsx` и CSV); `sheet-url`
+превращает элемент в книгу, которую правят вместе несколько человек.
+
+```html
+<!-- Таблица из CSV, только чтение -->
+<dsk-sheet height="260">
+  <script type="text/plain">
+    Регион,Итого,Статус
+    Север,1000.5,Открыт
+    Юг,2001,Закрыт
+  </script>
+</dsk-sheet>
+
+<!-- Файл .xlsx с сервера -->
+<dsk-sheet src="/reports/q3.xlsx" height="480"></dsk-sheet>
+
+<!-- Редактор в форме: JSON книги уходит в скрытое поле -->
+<form method="post">
+  <dsk-sheet editable name="book"></dsk-sheet>
+</form>
+
+<!-- Общая книга: правка в реальном времени через сервер -->
+<dsk-sheet sheet-url="/api/sheets/42" user-name="Анна" user-color="#ec4899"></dsk-sheet>
+```
+
+**Что может быть в `src` и в содержимом.** Файл `.xlsx` (его отличают от
+текста по первым байтам), книга в JSON (`toJSON()` класса `Session` из пакета)
+или CSV. Пустой элемент — пустая книга. `.xlsx` читается в браузере; то, что
+книга вместить не может (сводные таблицы, примечания, картинки), отбрасывается
+и перечисляется в `warnings` события `dsk:load`.
+
+**Общая книга** общается с `sheet-url` по
+[HTTP-контракту пакета](https://github.com/dskripchenko/sheet/blob/main/docs/ru/collaboration.md):
+`GET {base}/snapshot`, `POST {base}/batches`, `GET {base}/batches?after=N`
+(длинный опрос), `POST {base}/presence`. Запросы несут куки страницы.
+
+| Атрибут | Свойство | |
+|---|---|---|
+| `src` | `src` | Адрес файла: `.xlsx`, JSON или CSV. Подойдёт и текст элемента (CSV или JSON в `<script type="text/plain">`). |
+| `sheet-url` | `sheetUrl` | Базовый адрес общей книги: совместная работа (главнее `src`). |
+| `poll-interval` | `pollInterval` | Общая книга: спрашивать об изменениях раз в N мс (не меньше 250) вместо длинного опроса. |
+| — | `provider` | Любой другой транспорт (только из скрипта): `SheetProvider`. |
+| `editable` | `editable` | Редактор (для файла или содержимого; общую книгу правят всегда). |
+| `locked` | `locked` | Редактор, в котором ничего нельзя изменить. |
+| `toolbar`, `form-bar`, `tabs`, `status-bar` | `toolbar`, `formulaBar`, `tabs`, `statusBar` | Показать или скрыть часть интерфейса (по умолчанию `true`). |
+| `name` | `name` | Держит внутри элемента скрытый `<input name>` с JSON книги — обычная форма его отправит. |
+| `file-name` | `fileName` | Имя без расширения, которое кнопки скачивания редактора дают файлу. |
+| `currency` | `currency` | Валюта денежного формата на панели. |
+| `user-name`, `user-color`, `user-id` | camelCase | Кто правит: другие видят это в общей книге. |
+| `height` | `height` | По умолчанию 480; или CSS-переменная `--dsk-sheet-height`. |
+| — | `labels` | Строки интерфейса (только из скрипта). |
+
+Методы: `toXlsx()` (промис с байтами файла), `toCsv(sheetName?)` (лист как
+CSV; по умолчанию первый). Геттеры: `value` (JSON книги строкой), `workbook`
+(то же объектом).
+
+События: `dsk:load` `{ sheets, warnings }`; `dsk:change` `{ workbook }`
+(вскоре после последней правки); `dsk:error` `{ message }`.
+
+Язык интерфейса следует локали страницы (английский или русский);
+`labels` заменяет любые строки, так подключаются другие языки.
+
 ## `<dsk-bpmn>` и `<dsk-dmn>`
 
 ```html

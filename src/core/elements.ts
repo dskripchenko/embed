@@ -40,6 +40,7 @@ export const ELEMENTS: Readonly<Record<string, ElementSpec>> = {
   'dsk-dmn': { plugin: 'bpmn', methods: ['fit', 'undo', 'redo', 'toSvg', 'open', 'enterFullscreen', 'exitFullscreen'], getters: ['value', 'fullscreen'], objects: ['labels', 'highlight'] },
   'dsk-calendar': { plugin: 'calendar', methods: [], getters: ['value'], objects: [] },
   'dsk-kanban': { plugin: 'kanban', methods: [], getters: ['value', 'board'], objects: [] },
+  'dsk-sheet': { plugin: 'sheet', methods: ['toXlsx', 'toCsv'], getters: ['value', 'workbook'], objects: ['labels', 'provider'] },
   'dsk-drawio': { plugin: 'drawio', methods: ['showPage', 'enterFullscreen', 'exitFullscreen'], getters: ['svg', 'pages', 'page', 'fullscreen'], objects: [] },
 }
 

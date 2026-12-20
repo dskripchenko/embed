@@ -52,7 +52,8 @@ video; the markdown's diagram is live; the editor submits HTML with the form.
 | `<dsk-kanban>` | a kanban board written as markup: columns, lanes, tags, WIP limits; drag cards, edit them, a lock | `@dskripchenko/ui` |
 | `<dsk-calendar>` | events written as markup, with repeats: day, week, month, year, agenda; drag, an event builder, a lock | `@dskripchenko/ui` |
 | `<dsk-board>` | infinite whiteboard: shapes, stickies, frames, connectors, pen — a view, an editor, or a shared board edited in real time | [`@dskripchenko/board`](https://github.com/dskripchenko/board) |
-| `<dsk-markdown>` | markdown with live blocks: diagrams in every syntax above, `bpmn`, `dmn`, `drawio`, `openapi`, `asyncapi`, `flow`, `board`, `kanban`, `calendar`, `video`, `audio` | `@dskripchenko/ui` |
+| `<dsk-sheet>` | spreadsheet: formulas, number formats, charts, `.xlsx` and CSV in and out — a view, an editor, or a workbook edited by several people in real time | [`@dskripchenko/sheet`](https://github.com/dskripchenko/sheet) |
+| `<dsk-markdown>` | markdown with live blocks: diagrams in every syntax above, `bpmn`, `dmn`, `drawio`, `openapi`, `asyncapi`, `flow`, `board`, `sheet`, `kanban`, `calendar`, `video`, `audio` | `@dskripchenko/ui` |
 | `<dsk-editor>` | WYSIWYG with the same live blocks; a form field | [`@dskripchenko/wysiwyg`](https://github.com/dskripchenko/wysiwyg) |
 
 All of them: attributes ↔ properties, `dsk:*` events, `ready`, `loading="lazy"`,
@@ -97,6 +98,7 @@ serves Brotli, a little smaller):
 | `<dsk-openapi>` | plugin 1.4 KB, `@dskripchenko/openapi` 180.5 KB + CSS 10.5 KB, icons 5.2 KB | |
 | `<dsk-flow>` | plugin 2.5 KB, `@dskripchenko/flow` 79.9 KB + CSS 4.6 KB, icons 5.2 KB; the Mermaid import (2.4 KB + diagrams) only for Mermaid sources and the editor | |
 | `<dsk-board>` | plugin 1.3 KB, `@dskripchenko/board` 46.4 KB (its icons inside) + CSS 1.9 KB | |
+| `<dsk-sheet>` | plugin 1.9 KB, `@dskripchenko/sheet` 155.9 KB (its icons inside; the `.xlsx` codec with it) + CSS 3.9 KB | |
 | `<dsk-markdown>` | plugin 0.5 KB | blocks load their own plugins |
 | `<dsk-editor>` | plugin 1.1 KB, `@dskripchenko/wysiwyg` 18.2 KB + CSS 2.3 KB, icons 5.2 KB | |
 
