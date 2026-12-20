@@ -1,5 +1,11 @@
 # @dskripchenko/embed
 
+## 1.24.1
+
+### Patch Changes
+
+- 6f77ef9: `@dskripchenko/diagrams` 1.5.1: a Structurizr group is drawn as a frame with its name around its elements, and a deployment view takes its environment by identifier.
+
 ## 1.24.0
 
 ### Minor Changes
