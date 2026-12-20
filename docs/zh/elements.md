@@ -43,6 +43,12 @@
 则覆盖页面填满窗口。按 Escape 或再次点击按钮退出；流程图和白板会将内容适配到新尺寸。
 播放器有自己的全屏模式。
 
+全屏时，静态图片（`<dsk-diagram>`、`<dsk-drawio>` 当前显示的页面）可以平移和缩放。
+进入时图片适配屏幕；滚轮、触控板捏合或双指以指针为中心缩放，拖动平移，双击放大。
+右下角的控件：−、百分比缩放、+、“适配”和“100%”；按键 `+` `−`、`0`（适配）、
+`1`（100%）和方向键（按住 Shift 移动更远）。退出全屏后图片恢复原样。
+流程图、白板和 BPMN/DMN 自带缩放；缩放控件不会被打印。
+
 - `fullscreen="false"` — 不显示按钮。
 - 方法 `enterFullscreen()`、`exitFullscreen()`；Getter `fullscreen`。
 - 事件 `dsk:fullscreen` `{ active }`。
@@ -501,15 +507,33 @@ Getter：`value`（工作簿的 JSON 字符串）、`workbook`（同样内容的
 
 `locked` 使看板对所有人只读；`lockable` 显示锁按钮，它发送 `dsk:lock` `{ locked }`：宿主负责保存（作为属性，或保存在存放源码的地方），就像在 `dsk:change` 时保存源码一样。
 
+启用 `uploads` 后，粘贴、拖入或附加到卡片描述中的图片由宿主保存：每张图片触发一个 `dsk:upload` 事件，`detail` 为 `{ file, resolve, reject }`。宿主保存该 `File` 后调用 `resolve({ url, name? })`（描述中插入该地址的图片），或调用 `reject(message)`；只有第一次调用有效，60 秒内无应答视为错误。需要 `UidKanban` 支持 `uploadImage` 的套件版本；旧版本下该属性不起作用。
+
+```js
+document.addEventListener('dsk:upload', async (e) => {
+  const { file, resolve, reject } = e.detail
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const res = await fetch('/attachments', { method: 'POST', body })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    resolve({ url: (await res.json()).url, name: file.name })
+  } catch (error) {
+    reject(error.message)
+  }
+})
+```
+
 | 属性 | 特性 | |
 |---|---|---|
 | `src` | `src` | 从 URL 获取标记，而不是使用内容。 |
 | `editable` | `editable` | 拖放、新建和修改卡片、源码标签页。 |
 | `locked` | `locked` | 只读，无论 `editable` 如何。 |
 | `lockable` | `lockable` | 显示锁按钮。 |
+| `uploads` | `uploads` | 卡片描述中的图片，由宿主通过 `dsk:upload` 保存。 |
 | `name` | `name` | 含标记的隐藏输入框，用于表单。 |
 
-Getter：`value`（标记）、`board`（解析后的看板）。事件：`dsk:change` `{ source }`、`dsk:lock` `{ locked }`、`dsk:open` `{ card }`、`dsk:load` `{ problems }`、`dsk:error` `{ message }`。
+Getter：`value`（标记）、`board`（解析后的看板）。事件：`dsk:change` `{ source }`、`dsk:lock` `{ locked }`、`dsk:open` `{ card }`、`dsk:upload` `{ file, resolve, reject }`、`dsk:load` `{ problems }`、`dsk:error` `{ message }`。
 
 ## `<dsk-calendar>`
 

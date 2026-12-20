@@ -76,6 +76,7 @@ document.querySelector('#process').addEventListener('dsk:node', (e) => console.l
 | `dsk:render` | diagram | `{ type, width, height }` |
 | `dsk:loaded`、`dsk:active` | openapi | `{ id, title }`、`{ id }` |
 | `dsk:change` | openapi（块）、flow（编辑器）、editor | `{ source }`、`{ graph, description, source }`、`{ value }` |
+| `dsk:upload` | kanban（`uploads`） | `{ file, resolve({ url, name? }), reject(message) }` — 宿主保存文件并应答 |
 | `dsk:node` | flow、flow 块 | `{ id, path, node, data }` |
 | `dsk:select`、`dsk:navigate` | flow | `{ kind, id, path, element }`、`{ path }` |
 | `dsk:toggle`、`dsk:toggle-error` | flow | 带 `ok` 的变更内容（被拒绝时还带 `rolledBack`）；`{ change, message }` |

@@ -84,6 +84,7 @@ elements the same way.
 | `dsk:render` | diagram | `{ type, width, height }` |
 | `dsk:loaded`, `dsk:active` | openapi | `{ id, title }`, `{ id }` |
 | `dsk:change` | openapi (block), flow (editor), editor | `{ source }`, `{ graph, description, source }`, `{ value }` |
+| `dsk:upload` | kanban (`uploads`) | `{ file, resolve({ url, name? }), reject(message) }` — the host stores the file and answers |
 | `dsk:node` | flow, flow blocks | `{ id, path, node, data }` |
 | `dsk:select`, `dsk:navigate` | flow | `{ kind, id, path, element }`, `{ path }` |
 | `dsk:toggle`, `dsk:toggle-error` | flow | the change with `ok` (and `rolledBack` when refused); `{ change, message }` |

@@ -52,6 +52,14 @@ elements in iOS Safari), fills the window over the page. Escape or the button
 leaves it; a flow and a board fit their content to the new size. Players have
 their own full screen.
 
+In full screen a static picture — `<dsk-diagram>`, the page shown in
+`<dsk-drawio>` — pans and zooms. It opens fitted to the screen; the wheel, a
+trackpad pinch or two fingers zoom around the pointer, a drag moves it, a
+double click zooms in. The controls bottom right: −, the zoom in percent, +,
+"fit" and "100%"; the keys `+` `−`, `0` (fit), `1` (100%) and the arrows
+(Shift — further). Leaving full screen puts the picture back as it was. Flows,
+boards and BPMN/DMN zoom by themselves; the zoom controls are not printed.
+
 - `fullscreen="false"` — no button.
 - Methods `enterFullscreen()`, `exitFullscreen()`; getter `fullscreen`.
 - Event `dsk:fullscreen` `{ active }`.
@@ -570,16 +578,41 @@ button, which sends `dsk:lock` `{ locked }`: the host saves it (as an
 attribute or wherever it keeps the source), as it saves the source on
 `dsk:change`.
 
+With `uploads`, pictures pasted, dropped or attached into a card's
+description are stored by the host: each is a `dsk:upload` event with
+`{ file, resolve, reject }`. The host stores the `File` and calls
+`resolve({ url, name? })` — the description gets a picture with that
+address — or `reject(message)`; only the first call counts, and no answer
+within 60 seconds is an error. It needs a kit whose `UidKanban` takes
+`uploadImage`; with an older one the attribute changes nothing.
+
+```js
+document.addEventListener('dsk:upload', async (e) => {
+  const { file, resolve, reject } = e.detail
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const res = await fetch('/attachments', { method: 'POST', body })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    resolve({ url: (await res.json()).url, name: file.name })
+  } catch (error) {
+    reject(error.message)
+  }
+})
+```
+
 | Attribute | Property | |
 |---|---|---|
 | `src` | `src` | Fetch the markup from a URL instead of the content. |
 | `editable` | `editable` | Drag and drop, new and changed cards, the source tab. |
 | `locked` | `locked` | Read-only, whatever `editable` says. |
 | `lockable` | `lockable` | Show the lock button. |
+| `uploads` | `uploads` | Pictures in card descriptions, stored by the host through `dsk:upload`. |
 | `name` | `name` | A hidden input with the markup, for a form. |
 
 Getters: `value` (the markup), `board` (the parsed board). Events:
 `dsk:change` `{ source }`, `dsk:lock` `{ locked }`, `dsk:open` `{ card }`,
+`dsk:upload` `{ file, resolve, reject }`,
 `dsk:load` `{ problems }`, `dsk:error` `{ message }`.
 
 ## `<dsk-calendar>`

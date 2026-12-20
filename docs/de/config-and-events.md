@@ -88,6 +88,7 @@ auf dieselbe Weise mit den Elementen koordinieren.
 | `dsk:render` | diagram | `{ type, width, height }` |
 | `dsk:loaded`, `dsk:active` | openapi | `{ id, title }`, `{ id }` |
 | `dsk:change` | openapi (Block), flow (Editor), editor | `{ source }`, `{ graph, description, source }`, `{ value }` |
+| `dsk:upload` | kanban (`uploads`) | `{ file, resolve({ url, name? }), reject(message) }` — der Host speichert die Datei und antwortet |
 | `dsk:node` | flow, Flow-Blöcken | `{ id, path, node, data }` |
 | `dsk:select`, `dsk:navigate` | flow | `{ kind, id, path, element }`, `{ path }` |
 | `dsk:toggle`, `dsk:toggle-error` | flow | die Änderung mit `ok` (und `rolledBack` bei Ablehnung); `{ change, message }` |

@@ -86,6 +86,7 @@ document.querySelector('#process').addEventListener('dsk:node', (e) => console.l
 | `dsk:render` | diagram | `{ type, width, height }` |
 | `dsk:loaded`, `dsk:active` | openapi | `{ id, title }`, `{ id }` |
 | `dsk:change` | openapi (блок), flow (редактор), editor | `{ source }`, `{ graph, description, source }`, `{ value }` |
+| `dsk:upload` | kanban (`uploads`) | `{ file, resolve({ url, name? }), reject(message) }` — хост сохраняет файл и отвечает |
 | `dsk:node` | flow, блоки flow | `{ id, path, node, data }` |
 | `dsk:select`, `dsk:navigate` | flow | `{ kind, id, path, element }`, `{ path }` |
 | `dsk:toggle`, `dsk:toggle-error` | flow | изменение с `ok` (и `rolledBack` при отказе); `{ change, message }` |

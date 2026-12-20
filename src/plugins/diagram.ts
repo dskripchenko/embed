@@ -80,7 +80,8 @@ export function mountElement(ctx: ElementContext): ElementInstance {
   }
 
   void draw()
-  const fs = withFullscreen(ctx)
+  // In full screen the picture pans and zooms (panzoom.ts).
+  const fs = withFullscreen(ctx, { zoom: box })
   return {
     update: () => void draw(),
     destroy: () => {

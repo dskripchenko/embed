@@ -222,6 +222,7 @@ export const SCHEMAS: Readonly<Record<string, Schema>> = {
     bool('editable'),
     bool('locked'),
     bool('lockable'),
+    bool('uploads'),
     str('name'),
   ],
   'dsk-sheet': [
