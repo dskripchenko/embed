@@ -39,6 +39,7 @@ describe('<dsk-sheet> attributes', () => {
     el.setAttribute('sheet-url', '/api/sheets/7')
     el.setAttribute('poll-interval', '2000')
     el.setAttribute('height', '360')
-    expect(readAttributes(el, SCHEMAS['dsk-sheet']!).props).toMatchObject({ editable: true, toolbar: false, sheetUrl: '/api/sheets/7', pollInterval: 2000, height: '360' })
+    el.setAttribute('width', '90vw')
+    expect(readAttributes(el, SCHEMAS['dsk-sheet']!).props).toMatchObject({ editable: true, toolbar: false, sheetUrl: '/api/sheets/7', pollInterval: 2000, height: '360', width: '90vw' })
   })
 })

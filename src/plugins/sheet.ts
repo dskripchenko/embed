@@ -17,6 +17,7 @@ import { Session, csvToWorkbook, httpProvider, readXlsx, sheetToDelimited, write
 import { SheetEditor, SheetView } from '@dskripchenko/sheet/vue'
 import { cssLength } from '../core/attrs'
 import type { BlockRenderer, ElementContext, ElementInstance, Host } from '../core/types'
+import { withFullscreen } from './fullscreen'
 import { errorText, mountElementView, mountView, setupRuntime, state, hc } from './runtime'
 
 export function setup(host: Host): void {
@@ -61,6 +62,36 @@ export function openText(text: string): Opened {
   return { session: new Session(csvToWorkbook(body)), warnings: [] }
 }
 
+const MIN_WIDTH = 240
+const MIN_HEIGHT = 120
+
+/** The corner the reader drags to give the table the room it needs. */
+function attachResize(ctx: ElementContext, onSize: (size: { width?: number; height?: number }) => void): () => void {
+  const grip = document.createElement('div')
+  grip.className = 'dsk-sheet-resize'
+  grip.setAttribute('aria-hidden', 'true')
+  grip.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    e.stopPropagation()
+    const rect = ctx.el.getBoundingClientRect()
+    const frame = ctx.el.querySelector<HTMLElement>('.dsk-sheet-frame')
+    const from = { x: e.clientX, w: rect.width, y: e.clientY, h: (frame ?? ctx.el).getBoundingClientRect().height }
+    grip.setPointerCapture(e.pointerId)
+    const move = (m: PointerEvent) => onSize({ width: Math.max(MIN_WIDTH, Math.round(from.w + m.clientX - from.x)), height: Math.max(MIN_HEIGHT, Math.round(from.h + m.clientY - from.y)) })
+    const up = () => {
+      grip.removeEventListener('pointermove', move)
+      grip.removeEventListener('pointerup', up)
+      grip.removeEventListener('pointercancel', up)
+    }
+    grip.addEventListener('pointermove', move)
+    grip.addEventListener('pointerup', up)
+    grip.addEventListener('pointercancel', up)
+  })
+  ctx.el.appendChild(grip)
+  return () => grip.remove()
+}
+
 const BARE_ROW = 21
 /** A height that shows a small table whole, and a big one as far as a page reasonably goes. */
 function blockHeight(session: Session): number {
@@ -79,6 +110,9 @@ export function mountElement(ctx: ElementContext): ElementInstance {
   let input: HTMLInputElement | null = null
   let loadedFrom = ''
   let timer: ReturnType<typeof setTimeout> | undefined
+
+  // What the reader dragged out: for this page view only, `width` and `height` stay the author's.
+  const dragged = shallowRef<{ width?: number; height?: number }>({})
 
   const session = (): Session | null => live ?? model.value
   const json = (): string => {
@@ -149,7 +183,9 @@ export function mountElement(ctx: ElementContext): ElementInstance {
     if (failure.value) return h('div', { class: 'dsk-error', role: 'alert' }, failure.value)
     const shared = typeof props.sheetUrl === 'string' && props.sheetUrl !== ''
     // The page may size it per breakpoint: `dsk-sheet { --dsk-sheet-height: 520px }`.
-    const height = `var(--dsk-sheet-height, ${cssLength(props.height, '480px')})`
+    // Full screen overrides it through the variable.
+    const own = dragged.value.height ? `${dragged.value.height}px` : cssLength(props.height, '480px')
+    const height = `var(--dsk-sheet-height, ${own})`
     if (!shared && !model.value) return h('div', { class: 'dsk-sheet-frame', style: { height } })
     const editing = shared || props.editable === true
     const common = {
@@ -180,20 +216,43 @@ export function mountElement(ctx: ElementContext): ElementInstance {
     ])
   })
 
+  function sizeElement(): void {
+    const width = dragged.value.width ? `${dragged.value.width}px` : cssLength(ctx.props().width)
+    ctx.el.style.width = width ?? ''
+    // A table wider than its column is the point of `width`: it may leave the column.
+    ctx.el.style.maxWidth = width && !dragged.value.width ? 'none' : ''
+  }
+
+  const fs = withFullscreen(ctx)
+  const detachResize = attachResize(ctx, (size) => {
+    dragged.value = size
+    sizeElement()
+  })
+  sizeElement()
   void load()
 
   return {
     update() {
+      sizeElement()
       v.refresh()
       void load()
     },
     destroy() {
+      fs?.destroy()
+      detachResize()
+      ctx.el.style.width = ''
+      ctx.el.style.maxWidth = ''
       clearTimeout(timer)
       provider?.close?.()
       v.unmount()
       input?.remove()
     },
     api: {
+      enterFullscreen: () => fs?.enter(),
+      exitFullscreen: () => fs?.exit(),
+      get fullscreen() {
+        return fs?.active ?? false
+      },
       get value() {
         return json()
       },

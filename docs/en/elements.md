@@ -45,7 +45,7 @@ Common to all elements:
 
 ## Full screen
 
-`<dsk-diagram>`, `<dsk-flow>`, `<dsk-board>` and `<dsk-openapi>` show a
+`<dsk-diagram>`, `<dsk-flow>`, `<dsk-board>`, `<dsk-openapi>` and `<dsk-sheet>` show a
 full-screen button on hover (always on touch screens). The element goes full
 screen with the Fullscreen API — or, where that is not available (plain
 elements in iOS Safari), fills the window over the page. Escape or the button
@@ -434,7 +434,11 @@ is dropped and reported in `warnings` of `dsk:load`.
 | `currency` | `currency` | The currency of the toolbar's money format. |
 | `user-name`, `user-color`, `user-id` | camelCase | Who edits: shown to the others on a shared workbook. |
 | `height` | `height` | Default 480; or the CSS variable `--dsk-sheet-height`. |
+| `width` | `width` | Default: the width of the column. A number is pixels, or any CSS length (`1200`, `90vw`); wider than the column it leaves the column. |
+| `fullscreen` | — | `false` removes the full-screen button. |
 | — | `labels` | Interface strings (script only). |
+
+**Size.** The bottom right corner of the table is a handle: drag it to give the table more width and height for as long as the page is open (`width` and `height` stay the author's). A full-screen button sits in the top right corner; in full screen the table fills the screen and the dragged size is set aside. Methods `enterFullscreen()`, `exitFullscreen()`, getter `fullscreen`, event `dsk:fullscreen`.
 
 Methods: `toXlsx()` (a promise of the file's bytes), `toCsv(sheetName?)`
 (the sheet as CSV; the first one by default). Getters: `value` (the

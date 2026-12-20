@@ -38,7 +38,7 @@
 
 ## 全屏
 
-`<dsk-diagram>`、`<dsk-flow>`、`<dsk-board>` 和 `<dsk-openapi>` 在悬停时（触摸屏上始终）
+`<dsk-diagram>`、`<dsk-flow>`、`<dsk-board>`、`<dsk-openapi>` 和 `<dsk-sheet>` 在悬停时（触摸屏上始终）
 显示全屏按钮。元素通过 Fullscreen API 进入全屏；在不支持的地方（iOS Safari 中的普通元素）
 则覆盖页面填满窗口。按 Escape 或再次点击按钮退出；流程图和白板会将内容适配到新尺寸。
 播放器有自己的全屏模式。
@@ -399,7 +399,11 @@ Getter：`svg`（`<svg>` 元素）。事件：`dsk:render` `{ type, width, heigh
 | `currency` | `currency` | 工具栏货币格式所用的货币。 |
 | `user-name`、`user-color`、`user-id` | 驼峰命名 | 谁在编辑：共享工作簿中其他人会看到。 |
 | `height` | `height` | 默认 480；或 CSS 变量 `--dsk-sheet-height`。 |
+| `width` | `width` | 默认为所在栏的宽度。数字表示像素，也可以是任何 CSS 长度（`1200`、`90vw`）；比所在栏更宽时表格会超出该栏。 |
+| `fullscreen` | — | `false` 去掉全屏按钮。 |
 | — | `labels` | 界面文字（仅脚本）。 |
+
+**尺寸。** 表格右下角是拖动柄：拖动可在页面打开期间让表格更宽更高（`width` 和 `height` 仍由作者设定）。右上角有全屏按钮；全屏时表格占满屏幕，拖动设置的尺寸暂时不用。方法 `enterFullscreen()`、`exitFullscreen()`，Getter `fullscreen`，事件 `dsk:fullscreen`。
 
 方法：`toXlsx()`（返回文件字节的 Promise）、`toCsv(sheetName?)`（把工作表导出为 CSV，默认第一张）。
 Getter：`value`（工作簿的 JSON 字符串）、`workbook`（同样内容的对象）。

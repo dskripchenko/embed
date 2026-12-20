@@ -47,7 +47,7 @@ Allen Elementen gemeinsam:
 
 ## Vollbild
 
-`<dsk-diagram>`, `<dsk-flow>`, `<dsk-board>` und `<dsk-openapi>` zeigen beim
+`<dsk-diagram>`, `<dsk-flow>`, `<dsk-board>`, `<dsk-openapi>` und `<dsk-sheet>` zeigen beim
 Überfahren (auf Touchscreens immer) eine Vollbild-Schaltfläche. Das Element
 geht über die Fullscreen API ins Vollbild — oder füllt, wo sie fehlt (einfache
 Elemente in Safari auf iOS), das Fenster über der Seite. Escape oder die
@@ -444,7 +444,11 @@ Seite.
 | `currency` | `currency` | Die Währung des Geldformats der Symbolleiste. |
 | `user-name`, `user-color`, `user-id` | camelCase | Wer bearbeitet: die anderen sehen es in der gemeinsamen Mappe. |
 | `height` | `height` | Standard 480; oder die CSS-Variable `--dsk-sheet-height`. |
+| `width` | `width` | Standard: die Breite der Spalte. Eine Zahl sind Pixel, oder eine beliebige CSS-Länge (`1200`, `90vw`); breiter als die Spalte ragt die Tabelle aus ihr heraus. |
+| `fullscreen` | — | `false` entfernt die Vollbild-Schaltfläche. |
 | — | `labels` | Texte der Oberfläche (nur per Skript). |
+
+**Größe.** Die untere rechte Ecke der Tabelle ist ein Griff: Ziehen macht die Tabelle breiter und höher, solange die Seite offen ist (`width` und `height` bleiben die des Autors). Oben rechts sitzt die Vollbild-Schaltfläche; im Vollbild füllt die Tabelle den Bildschirm, die gezogene Größe tritt zurück. Methoden `enterFullscreen()`, `exitFullscreen()`, Getter `fullscreen`, Ereignis `dsk:fullscreen`.
 
 Methoden: `toXlsx()` (ein Promise der Dateibytes), `toCsv(sheetName?)` (das
 Blatt als CSV; standardmäßig das erste). Getter: `value` (das JSON der Mappe
