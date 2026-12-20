@@ -236,6 +236,7 @@ export const SCHEMAS: Readonly<Record<string, Schema>> = {
     bool('tabs'),
     bool('statusBar'),
     str('height'),
+    str('width'),
     str('name'),
     str('fileName'),
     str('currency'),

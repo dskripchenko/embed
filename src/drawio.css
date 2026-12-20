@@ -20,8 +20,8 @@
 :where(.dsk-drawio__tab):hover { color: var(--uid-text-primary, #111827); }
 :where(.dsk-drawio__tab[aria-selected='true']) {
   border-color: var(--uid-border-subtle, #e5e7eb);
-  border-bottom-color: var(--uid-surface, #fff);
-  background: var(--uid-surface, #fff);
+  border-bottom-color: var(--uid-surface-base, #fff);
+  background: var(--uid-surface-base, #fff);
   color: var(--uid-text-primary, #111827);
 }
 :where(.dsk-drawio__tab):focus-visible { outline: 2px solid var(--uid-color-focus-ring, #3b82f6); outline-offset: -2px; }

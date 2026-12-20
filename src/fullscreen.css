@@ -1,5 +1,5 @@
 /* Full screen (core/fullscreen.ts): the button, and the element filling the screen. */
-:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio)[data-dsk-state='ready'] { position: relative; }
+:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio, dsk-sheet)[data-dsk-state='ready'] { position: relative; }
 .dsk-fs-button {
   position: absolute;
   z-index: 20;
@@ -20,7 +20,7 @@
   opacity: 0;
   transition: opacity 0.15s;
 }
-:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio):hover > .dsk-fs-button,
+:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio, dsk-sheet):hover > .dsk-fs-button,
 .dsk-fs-button:focus-visible,
 [data-dsk-fullscreen] > .dsk-fs-button { opacity: 1; }
 .dsk-fs-button:hover { color: var(--uid-text-primary, #111827); }
@@ -31,8 +31,12 @@ dsk-board > .dsk-fs-button, dsk-flow > .dsk-fs-button { right: auto; left: 8px; 
 dsk-openapi > .dsk-fs-button, dsk-asyncapi > .dsk-fs-button { top: auto; bottom: 8px; }
 /* BPMN and DMN keep their zoom controls bottom right. */
 dsk-bpmn > .dsk-fs-button, dsk-dmn > .dsk-fs-button { right: auto; left: 8px; }
+/* A sheet's toolbar and formula bar run the full width: the button goes to the tab strip, beside the resize handle. */
+dsk-sheet .dsk-sheet__foot { padding-right: 52px; }
+dsk-sheet > .dsk-fs-button { top: auto; bottom: 3px; right: 22px; width: 24px; height: 24px; }
 
-:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio)[data-dsk-fullscreen] {
+:where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio, dsk-sheet)[data-dsk-fullscreen] {
+  --dsk-sheet-height: 100vh;
   --dsk-flow-height: 100vh;
   --dsk-board-height: 100vh;
   --dsk-openapi-height: calc(100vh - 32px);
@@ -40,12 +44,16 @@ dsk-bpmn > .dsk-fs-button, dsk-dmn > .dsk-fs-button { right: auto; left: 8px; }
   --dsk-dmn-height: 100vh;
   box-sizing: border-box;
   overflow: auto;
-  background: var(--uid-surface, #fff);
+  background: var(--uid-surface-base, #fff);
 }
 :where(dsk-diagram, dsk-openapi, dsk-asyncapi, dsk-drawio)[data-dsk-fullscreen] { padding: 16px; }
+/* A size the reader dragged out is for the page, not for the screen. */
+dsk-sheet[data-dsk-fullscreen] { width: auto !important; max-width: none !important; padding: 0; }
+dsk-sheet[data-dsk-fullscreen] > .dsk-sheet-resize { display: none; }
 [data-dsk-fullscreen] .dsk-flow-frame,
 [data-dsk-fullscreen] .dsk-board-frame,
-[data-dsk-fullscreen] .dsk-bpmn-frame { border: 0; border-radius: 0; }
+[data-dsk-fullscreen] .dsk-bpmn-frame,
+[data-dsk-fullscreen] .dsk-sheet-frame { border: 0; border-radius: 0; }
 dsk-diagram[data-dsk-fullscreen] .dsk-diagram { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 32px); }
 /* The SVG carries an inline `max-width:100%; height:auto`: the full-screen size has to win over it. */
 dsk-diagram[data-dsk-fullscreen] .dsk-diagram svg { width: 100% !important; height: calc(100vh - 32px) !important; max-width: none !important; }
