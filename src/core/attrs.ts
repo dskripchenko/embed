@@ -184,6 +184,7 @@ export const SCHEMAS: Readonly<Record<string, Schema>> = {
     str('src'),
     str('label'),
     oneOf('syntax', ['mermaid', 'plantuml', 'dot', 'd2', 'dbml', 'structurizr', 'wardley']),
+    str('view'),
   ],
   'dsk-asyncapi': [...COMMON, str('src'), str('height')],
   'dsk-bpmn': [

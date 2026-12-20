@@ -174,6 +174,7 @@ them in your CSS).
 | `src` | `src` | Fetch the source from a URL instead of the content. |
 | `label` | `label` | The SVG's accessible title. |
 | `syntax` | `syntax` | `mermaid`, `plantuml`, `dot`, `d2`, `dbml`, `structurizr` or `wardley`; recognised from the source when omitted. |
+| `view` | `view` | Structurizr: the key or title of the view to draw; the first view when omitted. |
 
 Getter: `svg` (the `<svg>` element). Events: `dsk:render` `{ type, width, height }`;
 `dsk:error` `{ message, line, column, hint }` — the element also shows the

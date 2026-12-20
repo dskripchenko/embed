@@ -154,6 +154,7 @@ mindmap——由 `@dskripchenko/diagrams` 渲染为 SVG。图表不会加载 Vue
 | `src` | `src` | 从 URL 获取源，而不是使用元素内容。 |
 | `label` | `label` | SVG 的无障碍标题。 |
 | `syntax` | `syntax` | `mermaid`、`plantuml`、`dot`、`d2`、`dbml`、`structurizr` 或 `wardley`；省略时根据源码识别。 |
+| `view` | `view` | Structurizr：要绘制的视图的键或标题；省略时为第一个视图。 |
 
 Getter：`svg`（`<svg>` 元素）。事件：`dsk:render` `{ type, width, height }`；
 `dsk:error` `{ message, line, column, hint }`——元素还会在图表的位置显示该消息及出错位置。

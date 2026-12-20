@@ -15,6 +15,43 @@ Alice -> Bob : hello
 Bob --> Alice : hi
 @enduml</script>
     </dsk-diagram>
+    <dsk-diagram id="ws-first">
+      <script type="text/plain">workspace {
+  model {
+    u = person "Reader"
+    s = softwareSystem "Library"
+    u -> s "Borrows"
+  }
+  views {
+    systemContext s "context" {
+      include *
+    }
+    systemLandscape "landscape" {
+      include *
+    }
+  }
+}</script>
+    </dsk-diagram>
+    <dsk-diagram id="ws-second" view="landscape">
+      <script type="text/plain">workspace {
+  model {
+    u = person "Reader"
+    s = softwareSystem "Library"
+    t = softwareSystem "Archive"
+    u -> s "Borrows"
+    s -> t "Stores"
+  }
+  views {
+    systemContext s "context" {
+      include *
+      exclude t
+    }
+    systemLandscape "landscape" {
+      include *
+    }
+  }
+}</script>
+    </dsk-diagram>
     <dsk-diagram id="dot" syntax="dot">
       <script type="text/plain">digraph G { rankdir=LR; a -> b -> c; a -> c [label="skip"] }</script>
     </dsk-diagram>
