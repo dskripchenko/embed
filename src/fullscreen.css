@@ -3,8 +3,8 @@
 .dsk-fs-button {
   position: absolute;
   z-index: 20;
-  top: 8px;
   right: 8px;
+  bottom: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,17 +23,18 @@
 :where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio, dsk-sheet):hover > .dsk-fs-button,
 .dsk-fs-button:focus-visible,
 [data-dsk-fullscreen] > .dsk-fs-button { opacity: 1; }
+[data-dsk-fullscreen] > .dsk-fs-button { position: fixed; }
 .dsk-fs-button:hover { color: var(--uid-text-primary, #111827); }
 @media (hover: none) { .dsk-fs-button { opacity: 1; } }
-/* Out of the widgets' own controls: a board's people and a flow's status sit top right,
-   a reference's search and downloads too. */
-dsk-board > .dsk-fs-button, dsk-flow > .dsk-fs-button { right: auto; left: 8px; }
-dsk-openapi > .dsk-fs-button, dsk-asyncapi > .dsk-fs-button { top: auto; bottom: 8px; }
-/* BPMN and DMN keep their zoom controls bottom right. */
-dsk-bpmn > .dsk-fs-button, dsk-dmn > .dsk-fs-button { right: auto; left: 8px; }
+/* The button is always in the bottom right corner. Widgets that keep their own controls there
+   (the board's map and zoom, the BPMN and DMN zoom, the zoom of a picture in full screen) make room. */
+dsk-board > .dsk-fs-button { right: 12px; bottom: 16px; }
+dsk-bpmn > .dsk-fs-button, dsk-dmn > .dsk-fs-button { right: 12px; bottom: 18px; }
+dsk-board .bd-corner, dsk-bpmn .bpmn-ed-controls, dsk-dmn .bpmn-ed-controls { right: 50px; }
+[data-dsk-fullscreen] .dsk-pz-controls { right: 50px; bottom: 5px; }
 /* A sheet's toolbar and formula bar run the full width: the button goes to the tab strip, beside the resize handle. */
 dsk-sheet .dsk-sheet__foot { padding-right: 52px; }
-dsk-sheet > .dsk-fs-button { top: auto; bottom: 3px; right: 22px; width: 24px; height: 24px; }
+dsk-sheet > .dsk-fs-button { right: 22px; bottom: 3px; width: 24px; height: 24px; }
 
 :where(dsk-diagram, dsk-flow, dsk-board, dsk-openapi, dsk-asyncapi, dsk-bpmn, dsk-dmn, dsk-drawio, dsk-sheet)[data-dsk-fullscreen] {
   --dsk-sheet-height: 100vh;

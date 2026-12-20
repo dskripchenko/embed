@@ -60,7 +60,7 @@ double click zooms in. The controls bottom right: −, the zoom in percent, +,
 (Shift — further). Leaving full screen puts the picture back as it was. Flows,
 boards and BPMN/DMN zoom by themselves; the zoom controls are not printed.
 
-- `fullscreen="false"` — no button.
+- `fullscreen="false"` — no button. The button is in the bottom right corner of every widget; the widgets' own controls there (the board's zoom, the BPMN and DMN zoom) make room for it.
 - Methods `enterFullscreen()`, `exitFullscreen()`; getter `fullscreen`.
 - Event `dsk:fullscreen` `{ active }`.
 
@@ -446,7 +446,7 @@ is dropped and reported in `warnings` of `dsk:load`.
 | `fullscreen` | — | `false` removes the full-screen button. |
 | — | `labels` | Interface strings (script only). |
 
-**Size.** The bottom right corner of the table is a handle: drag it to give the table more width and height for as long as the page is open (`width` and `height` stay the author's). A full-screen button sits in the top right corner; in full screen the table fills the screen and the dragged size is set aside. Methods `enterFullscreen()`, `exitFullscreen()`, getter `fullscreen`, event `dsk:fullscreen`.
+**Size.** The bottom right corner of the table is a handle: drag it to give the table more width and height for as long as the page is open (`width` and `height` stay the author's). The full-screen button sits beside it, in the tab strip; in full screen the table fills the screen and the dragged size is set aside. Methods `enterFullscreen()`, `exitFullscreen()`, getter `fullscreen`, event `dsk:fullscreen`.
 
 Methods: `toXlsx()` (a promise of the file's bytes), `toCsv(sheetName?)`
 (the sheet as CSV; the first one by default). Getters: `value` (the
