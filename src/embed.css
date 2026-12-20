@@ -91,7 +91,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 :where(body > [class^='uid-'], body > [class*=' uid-']) { font-size: var(--uid-font-size-md); }
-:where([class^='uid-'], [class*=' uid-']):focus-visible {
+/* :where() around the pseudo-class too: its specificity would tie with a component's own `outline: none` and win by order, ringing the field inside a control that already shows its focus. */
+:where([class^='uid-'], [class*=' uid-']):where(:focus-visible) {
   outline: 2px solid var(--uid-color-focus-ring);
   outline-offset: 2px;
 }
