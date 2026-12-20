@@ -30,8 +30,8 @@ importers:
         specifier: 1.5.3
         version: 1.5.3(@dskripchenko/diagrams@1.5.1)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/markdown-editor':
-        specifier: 0.9.0
-        version: 0.9.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 0.11.1
+        version: 0.11.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.16.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/math':
         specifier: 0.1.1
         version: 0.1.1
@@ -42,14 +42,14 @@ importers:
         specifier: 1.0.0
         version: 1.0.0(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/syntax':
-        specifier: 0.4.1
-        version: 0.4.1
+        specifier: 0.6.1
+        version: 0.6.1
       '@dskripchenko/ui':
         specifier: 1.68.0
         version: 1.68.0(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/wysiwyg':
-        specifier: 0.13.0
-        version: 0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 0.16.2
+        version: 0.16.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
@@ -299,12 +299,12 @@ packages:
       vue:
         optional: true
 
-  '@dskripchenko/markdown-editor@0.9.0':
-    resolution: {integrity: sha512-xdv298H0j7PXAM2/eVI397JAyTxJSB8E0QDIKkp6qg2k0eWcPdN8uiRsnUFMbCxM1wTusYABngLQ8UierC1l3g==}
+  '@dskripchenko/markdown-editor@0.11.1':
+    resolution: {integrity: sha512-lQwRQ0c0z8aJuzHEZVMyjko9gRkxcd3dS6vQgYXp2LxUsZzQF67xN5aDDdPXnPLriXU3xTrvnbRY54LD4WeybA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@dskripchenko/ui': ^1.19.1
-      '@dskripchenko/wysiwyg': ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0
+      '@dskripchenko/wysiwyg': ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0
       vue: ^3.4.0
 
   '@dskripchenko/math@0.1.1':
@@ -336,14 +336,19 @@ packages:
     resolution: {integrity: sha512-da8l9z7h01QmOPKrFj9QXcsvTwPF7IAOgI11GJIHoga0Eobo64nGyP7gBlWHMNaEXNidGEO4ynkA32GyWH9Tdg==}
     engines: {node: '>=20'}
 
+  '@dskripchenko/syntax@0.6.1':
+    resolution: {integrity: sha512-Phz8vOKTInCoWXVQTFXOeX2/pJBTvUJ27kNc6zc44kW9dMPD/WkjXtU8W5vxSMADDg6cOdfDJYk9PUmCW4sewg==}
+    engines: {node: '>=20'}
+
   '@dskripchenko/ui@1.68.0':
     resolution: {integrity: sha512-xPCG/Okaj3XbcQLXlc+g/5LGjMpKtKGkFejFz5dG0gd0Ssko+d5K29b5DgcF8zVgKK7hvPL20IV1PqksUoWxBg==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: ^3.4.0
 
-  '@dskripchenko/wysiwyg@0.13.0':
-    resolution: {integrity: sha512-d60SiyeFXYL3HpFD3oK2G0Xn9JV904/W+vrcUyVOIThC3JCBD8lHkplJXGUqtSwTwn8loDYT9s+CVbd4wsbjvQ==}
+  '@dskripchenko/wysiwyg@0.16.2':
+    resolution: {integrity: sha512-VOTtgGRimp65kHMNd9YE2Kzy/YxEFalywtrt8lYtCVBAAyhGIQdkmraSZvuAE5eA12KOqzCyn0NSxQ3omplKmw==}
+    engines: {node: '>=20'}
     peerDependencies:
       '@dskripchenko/ui': ^1.0
       vue: ^3.4
@@ -1809,10 +1814,10 @@ snapshots:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/markdown-editor@0.9.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/markdown-editor@0.11.1(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.16.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
-      '@dskripchenko/wysiwyg': 0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+      '@dskripchenko/wysiwyg': 0.16.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
   '@dskripchenko/math@0.1.1': {}
@@ -1828,6 +1833,8 @@ snapshots:
 
   '@dskripchenko/syntax@0.4.1': {}
 
+  '@dskripchenko/syntax@0.6.1': {}
+
   '@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dskripchenko/math': 0.1.1
@@ -1835,7 +1842,7 @@ snapshots:
       lucide-vue-next: 0.460.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/wysiwyg@0.16.2(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dskripchenko/math': 0.1.1
       '@dskripchenko/syntax': 0.4.1
