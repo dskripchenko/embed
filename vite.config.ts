@@ -9,7 +9,6 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    server: { deps: { inline: [/@dskripchenko\/sheet/] } },
     include: ['tests/unit/**/*.spec.ts'],
   },
 })
