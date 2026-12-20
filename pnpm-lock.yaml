@@ -21,14 +21,14 @@ importers:
         specifier: 0.4.3
         version: 0.4.3(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/diagrams':
-        specifier: 1.5.0
-        version: 1.5.0
+        specifier: 1.5.1
+        version: 1.5.1
       '@dskripchenko/drawio':
         specifier: 0.1.1
         version: 0.1.1
       '@dskripchenko/flow':
         specifier: 1.5.3
-        version: 1.5.3(@dskripchenko/diagrams@1.5.0)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        version: 1.5.3(@dskripchenko/diagrams@1.5.1)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@dskripchenko/markdown-editor':
         specifier: 0.9.0
         version: 0.9.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(@dskripchenko/wysiwyg@0.13.0(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
@@ -276,8 +276,8 @@ packages:
       vue:
         optional: true
 
-  '@dskripchenko/diagrams@1.5.0':
-    resolution: {integrity: sha512-i6r7LOOxYdPqKkq5nSU3P/Kpu0pxqs9M/zJLyJwmZTWHtczVTN4pVpZa2/5AOKrxH6lgl6o/av7Yxa2VOl16Bg==}
+  '@dskripchenko/diagrams@1.5.1':
+    resolution: {integrity: sha512-5lkmSp9peFqAIyTraRcv3wVuMC+jvRJwvVxWf0sidXX+l9QQrpjBWX6XNmsuHUGZuoihyGugT0hqhcmeVtY7uA==}
     engines: {node: '>=20'}
 
   '@dskripchenko/drawio@0.1.1':
@@ -1799,13 +1799,13 @@ snapshots:
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
-  '@dskripchenko/diagrams@1.5.0': {}
+  '@dskripchenko/diagrams@1.5.1': {}
 
   '@dskripchenko/drawio@0.1.1': {}
 
-  '@dskripchenko/flow@1.5.3(@dskripchenko/diagrams@1.5.0)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@dskripchenko/flow@1.5.3(@dskripchenko/diagrams@1.5.1)(@dskripchenko/ui@1.68.0(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     optionalDependencies:
-      '@dskripchenko/diagrams': 1.5.0
+      '@dskripchenko/diagrams': 1.5.1
       '@dskripchenko/ui': 1.68.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
 
