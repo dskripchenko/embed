@@ -1,5 +1,11 @@
 # @dskripchenko/embed
 
+## 1.24.2
+
+### Patch Changes
+
+- 8a0ab59: Dependencies: `@dskripchenko/markdown-editor` 0.9.0 → 0.11.1, `@dskripchenko/syntax` 0.4.1 → 0.6.1, `@dskripchenko/wysiwyg` 0.13.0 → 0.16.2.
+
 ## 1.24.1
 
 ### Patch Changes
