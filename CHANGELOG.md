@@ -1,5 +1,17 @@
 # @dskripchenko/embed
 
+## 1.24.0
+
+### Minor Changes
+
+- df7eb2b: `<dsk-diagram view="…">` draws one view of a Structurizr workspace, by its key or title (the first view when omitted). The diagrams package is 1.5.0, which reads the whole workspace: hierarchical identifiers, dynamic, deployment, filtered and custom views, `include` and `exclude` expressions, colours and shapes from `styles`, and the relationships Structurizr implies. A source with a one-line `{ … }` block is now an error, as it is in Structurizr (the styles in it used to be dropped silently).
+  
+  The "fit" button of the zoom controls in full screen, and in the flow, BPMN and DMN editors, has its own icon (a locator) and no longer repeats the corner brackets of the full-screen button beside it. Pinned: `@dskripchenko/bpmn` 0.4.3, `@dskripchenko/flow` 1.5.3, `@dskripchenko/drawio` 0.1.1, `@dskripchenko/math` 0.1.1, `@dskripchenko/openapi` 1.3.2.
+
+### Patch Changes
+
+- 0541a8d: The full-screen button is in the bottom right corner of every widget (it was top right for diagrams and draw.io, top left for flows, boards and BPMN/DMN, bottom right for references and the sheet). The board's map and zoom and the BPMN and DMN zoom move aside for it, and so does the picture zoom in full screen. In full screen the button stays on the screen when a long reference is scrolled.
+
 ## 1.23.0
 
 ### Minor Changes
